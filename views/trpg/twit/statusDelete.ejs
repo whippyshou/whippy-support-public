@@ -1,0 +1,471 @@
+<%title='크림 버스터즈 : 휘핑 트윗 청소기'%>
+    <%view='twit'%>
+    <%headerTitle='headerTwit'%>
+<%-include ('../layout/header.ejs') %>
+
+
+<form method="POST" action= "status/delete"id="statusDelete" name="DeleteOption" autocomplete="off">
+
+<div class="twit-container">
+    <div class="twit-item twit-progress box">
+        <div class="twit-notice">
+            <div class="option-title notice">
+                <i class="fa-brands fa-twitter"></i>트윗 청소기
+                <div class="description">작성한 트윗을 삭제할 수 있습니다.</div>
+            </div>
+        </div>
+        <div class="twit-notice progress">
+            <div class="twit-notice data"> 
+                <%if(user ==undefined ){%>
+                    트위터 로그인시 최근 트윗 청소 기록을 확인할 수 있습니다.
+                 <%}else if(recent_data==undefined){%> 
+                    최근 삭제 기록 없음
+                <%}else{%>
+                 <b>최근 이용 일자: </b><%-recent_data.timestamp.toLocaleString('ko-KR')%><br><b>최근 이용 기록: </b><%-recent_data.allcnt%>개의 트윗 중 <%-recent_data.delcnt%>개의 트윗 삭제
+                <%}%> 
+            </div>
+        </div>
+    </div>
+<!--account info -->
+
+    <div class="twit-data">
+        <div class="twit-item twit-account box">
+            <%if(user ){%>
+                <%-include ('../index/userProfile.ejs') %>
+                <%-include ('../index/userProfileData.ejs')%>
+                    <%}%>
+            <%if(user ==undefined ){%>
+                <%-include ('../index/visitProfile.ejs') %>
+            <%}%>
+
+            <div class="data card box">
+                <div class="data list">
+                    <div class="data type" id="mode-icon">
+                        <i class="fa-solid fa-cloud-sun"></i> 설정 모드
+                        <div class="option-item description">청소 옵션 모드를 변경합니다.<div
+                                class="option-item manual" id="mode"
+                                description="조건에 맞는 트윗 제외 / 조건에 맞는 트윗 선택 삭제 가능"><i
+                                    class="fa-regular fa-circle-question"></i></div>
+                        </div>
+                    </div>
+                    <div class="data type">
+                        <input type="checkbox" id="switch_dark" name="mode_night"class="input switch">
+                        <label for="switch_dark" class="switch_label mini">
+                            <span class="onf_btn mini"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <%if(typeof user !='undefined' && user.membership){%>
+            <div class="data card box">
+                <div class="data list">
+                    <div class="data type" id="mode-icon">
+                        <i class="fa-solid fa-bell"></i> 완료 알림
+                        <div class="option-item description">청소 완료 후 트윗을 작성합니다.
+                        </div>
+                    </div>
+                    <div class="data type">
+                        <input type="checkbox" id="switch_status" name="post_status"class="input switch" checked>
+                        <label for="switch_status" class="switch_label mini">
+                            <span class="onf_btn mini"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <%}%>
+
+            <div class="data card box btn" onclick="form_reset()">
+                <div class="data list">
+                    <div class="data type">
+                        <i class="fa-solid fa-rotate-left"></i> 옵션 재설정
+                        <div class="option-item description">옵션을 재설정합니다.
+                        </div>
+                    </div>
+                    <div class="data type">
+                        <i class="fa-solid fa-angle-right" style="color:inherit;"></i>
+                    </div>
+                </div>
+            </div>
+
+
+                <%if(typeof user !='undefined' && !user.membership){%>
+                    <div class="data card box">
+                        <div class="data list">
+                            <div class="data type">
+                                <i class="fa-solid fa-microphone"></i>이용 가능 범위 안내
+                            </div>
+                        </div>
+                        <div class="data type text">
+                            멤버십 미가입자는 트윗 타래 옵션이 제공되지 않습니다.
+                        </div>
+                    </div>
+
+
+                    <a href="https://whippy.postype.com/membership_plans/54881" target="_blank">
+                        <div class="data card box">
+                            <div class="data list">
+                            <div class="data type">
+                                <i class="fa-solid fa-wallet"></i>&nbsp 멤버십 가입하기
+                            </div>
+                            <div class="data type value">
+                                <i class="fa-solid fa-angle-right"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    </a>
+
+                <%}%>
+                <%if(notice.getNotice(notice.data, "status_notice")){%>
+            <div class="data card box">
+                <div class="data list">
+                    <div class="data type">
+                        <i class="fa-solid fa-flag"></i> NOTICE
+                    </div>
+                </div>
+                <div class="data type text">
+                    <%-notice.getNotice(notice.data, "status_notice")%>
+                </div>
+            </div>
+            <%}%>
+         </div>
+
+<!--deleteSettng -->
+
+
+
+            <!--day-->
+
+            <div class="twit-item twit-option box day active" id="day">
+                <div class="option-title">
+                    <i class="fa-brands fa-twitter"></i>트윗 청소기 제외 설정
+                    <div class="description">조건에 맞는 트윗을 제외하고 모든 트윗을 삭제합니다.</div>
+                </div>
+            
+                <div class="option-list">
+                    <div class="option-item">
+                        <div class="option-item title">
+                            <i class="fa-solid fa-image"></i>미디어가 포함된 트윗 제외
+                        </div>
+                        <div class="option-item description">이미지, 비디오가 포함된 트윗을 삭제하지 않습니다.</div>
+                    </div>
+                    <input type="checkbox" id="switch_media" name="media" class="input switch">
+                    <label for="switch_media" class="switch_label mini">
+                        <span class="onf_btn mini"></span>
+                    </label>
+                </div>
+            
+                <hr class="option-line">
+            
+                <div class="option-list">
+                    <div class="option-item">
+                        <div class="option-item title">
+                            <i class="fa-solid fa-heart"></i>마음 남긴 트윗 제외
+                        </div>
+                        <div class="option-item description"> 내가 '마음에 들어요'한 트윗을 삭제하지 않습니다.</div>
+                    </div>
+            
+                    <input type="checkbox" id="switch_favorite" name="favorite" class="input switch">
+                    <label for="switch_favorite" class="switch_label mini">
+                        <span class="onf_btn mini"></span>
+                    </label>
+                </div>
+            
+                <hr class="option-line">
+            
+                <div class="option-list">
+                    <div class="option-item">
+                        <div class="option-item title">
+                            <i class="fa-solid fa-at"></i>멘션한 트윗 제외
+                        </div>
+                        <div class="option-item description"> 다른 사용자를 태그한 트윗을 삭제하지 않습니다.</div>
+                    </div>
+                    <input type="checkbox" id="switch_mention" name="mention" class="input switch">
+                    <label for="switch_mention" class="switch_label mini">
+                        <span class="onf_btn mini"></span>
+                    </label>
+                </div>
+
+                <hr class="option-line">
+            
+                <div class="option-list">
+                    <div class="option-item">
+                        <div class="option-item title">
+                            <i class="fa-solid fa-clock-rotate-left"></i>최근 트윗 제외
+                        </div>
+                        <div class="option-item description">최신트윗부터 일부 트윗을 삭제하지 않습니다.<div class="option-item manual" id="recent_manual"
+                                description="최대 100개의 트윗을 제외할 수 있습니다."><i class="fa-regular fa-circle-question"></i></div>
+                        </div>
+                    </div>
+            
+                    <div class="range">
+                        <div class="range-value">
+                            <div style="text-align: center;"></div>
+                        </div>
+                        <div class="range-input">
+                            <input type="range" id="recent" name="recent" min="0" max="100" value="0" step="1">
+                        </div>
+                    </div>
+                </div>
+            
+                <hr class="option-line">
+            
+                <div class="option-list">
+                    <div class="option-item">
+                        <div class="option-item title">
+                            <i class="fa-solid fa-hashtag"></i>특정 단어 포함 트윗 제외
+                        </div>
+                        <div class="option-item description">특정 단어를 포함한 트윗을 삭제하지 않습니다.
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="option-list input">
+                    <textarea name="tag" id="tag-text" rows="3" placeholder="제외할 단어를 적어주세요. 단어가 여러개일 경우 ,로 구분합니다."></textarea>
+                </div>
+                <hr class="option-line">
+            
+                <div class="option-list">
+                    <div class="option-item">
+                        <div class="option-item title">
+                            <i class="fa-solid fa-comments"></i>트윗 타래 제외
+                        </div>
+                        <div class="option-item description">특정 트윗 타래를 삭제하지 않습니다.<div class="option-item manual" id="chat"
+                                description="트윗 타래 중 보이지 않는 트윗/삭제된 트윗이 있을 경우 이전 트윗은 타래에 이어져 있어도 삭제됩니다."><i
+                                    class="fa-regular fa-circle-question"></i></div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="option-list input">
+                    <textarea name="chat" id="chat-text" rows="10"
+                    
+                    <%if(typeof user =='undefined' ){%>
+                        <%if(typeof user =='undefined'){%>
+                            placeholder="타래의 마지막 트윗 주소를 적어주세요. 여러 타래를 진행할 경우 ,로 구분합니다." 
+                        <%}%>
+                     <%}%>
+
+                    <%if(typeof user !='undefined' ){%>
+                        <%if(!user.membership){%>
+                            placeholder="멤버십 미가입자는 트윗타래 옵션이 제공되지 않습니다. 멤버십 가입 후 이용해주세요." disabled
+                        <%}%>
+                        <%if(user.membership){%>
+                            placeholder="타래의 마지막 트윗 주소를 적어주세요. 여러 타래를 진행할 경우 ,로 구분합니다." 
+                        <%}%>
+
+                     <%}%>
+
+
+                    ></textarea>
+                </div>
+            </div>
+            
+            <!--night-->
+            
+            <div class="twit-item twit-option box night" id="night">
+                <div class="option-title">
+                    <i class="fa-brands fa-twitter"></i>트윗 청소기 삭제 설정
+                    <div class="description">조건에 맞는 트윗만을 삭제합니다.</div>
+                </div>
+            
+            
+                <div class="option-list">
+                    <div class="option-item">
+                        <div class="option-item title">
+                            <i class="fa-solid fa-image"></i>미디어가 포함된 트윗 삭제
+                        </div>
+                        <div class="option-item description">이미지, 비디오가 포함된 트윗을 삭제합니다.</div>
+                    </div>
+                    <input type="checkbox" id="switch_media_night" name="media_night" class="input switch">
+                    <label for="switch_media_night" class="switch_label mini">
+                        <span class="onf_btn mini"></span>
+                    </label>
+            
+                </div>
+            
+                <hr class="option-line">
+            
+                <div class="option-list">
+                    <div class="option-item">
+                        <div class="option-item title">
+                            <i class="fa-solid fa-heart"></i>마음 남긴 트윗 삭제
+                        </div>
+                        <div class="option-item description"> 내가 '마음에 들어요'한 트윗을 삭제합니다.</div>
+                    </div>
+            
+                    <input type="checkbox" id="switch_favorite_night" name="favorite_night" class="input switch">
+                    <label for="switch_favorite_night" class="switch_label mini">
+                        <span class="onf_btn mini"></span>
+                    </label>
+                </div>
+            
+                <hr class="option-line">
+            
+                <div class="option-list">
+                    <div class="option-item">
+                        <div class="option-item title">
+                            <i class="fa-solid fa-at"></i>멘션한 트윗 삭제
+                        </div>
+                        <div class="option-item description"> 다른 사용자를 태그한 트윗을 삭제합니다.</div>
+                    </div>
+                    <input type="checkbox" id="switch_mention_night" name="mention_night" class="input switch">
+                    <label for="switch_mention_night" class="switch_label mini">
+                        <span class="onf_btn mini"></span>
+                    </label>
+                </div>
+            
+                <hr class="option-line">
+            
+                <div class="option-list">
+                    <div class="option-item">
+                        <div class="option-item title">
+                            <i class="fa-solid fa-clock-rotate-left"></i>최근 트윗 삭제
+                        </div>
+                        <div class="option-item description">최신 트윗부터 정해진 갯수의 트윗을 삭제합니다.<div class="option-item manual" id="recent_manual_night"
+                                description="최대 100개의 트윗을 삭제할 수 있습니다."><i class="fa-regular fa-circle-question"></i></div>
+                        </div>
+                    </div>
+            
+                    <div class="range">
+                        <div class="range-value night">
+                            <div style="text-align: center;"></div>
+                        </div>
+                        <div class="range-input night">
+                            <input type="range" name="recent_night" min="0" max="100" value="0" step="1">
+                        </div>
+                    </div>
+            
+                </div>
+            
+                <hr class="option-line">
+            
+                <div class="option-list">
+                    <div class="option-item">
+                        <div class="option-item title">
+                            <i class="fa-solid fa-hashtag"></i>특정 단어 포함 트윗 삭제
+                        </div>
+                        <div class="option-item description">특정 단어를 포함한 트윗을 삭제합니다.
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="option-list input">
+                    <textarea name="tag_night" id="tag-text" rows="3" placeholder="제외할 단어를 적어주세요. 단어가 여러개일 경우 ,로 구분합니다."></textarea>
+                </div>
+                <hr class="option-line">
+            
+                <div class="option-list">
+                    <div class="option-item">
+                        <div class="option-item title">
+                            <i class="fa-solid fa-comments"></i>트윗 타래 삭제
+                        </div>
+                        <div class="option-item description">특정 트윗 타래를 삭제합니다.<div class="option-item manual" id="chat_night"
+                                description="트윗 타래 중 보이지 않는 트윗/삭제된 트윗이 있을 경우 이전 트윗은 타래에 이어져 있어도 삭제되지 않습니다."><i
+                                    class="fa-regular fa-circle-question"></i></div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="option-list input">
+                    <textarea name="chat_night" id="chat-text" rows="10"
+                    <%if(typeof user =='undefined' ){%>
+                        <%if(typeof user =='undefined'){%>
+                            placeholder="타래의 마지막 트윗 주소를 적어주세요. 여러 타래를 진행할 경우 ,로 구분합니다." 
+                        <%}%>
+                     <%}%>
+
+                    <%if(typeof user !='undefined' ){%>
+                        <%if(!user.membership){%>
+                            placeholder="멤버십 미가입자는 트윗타래 옵션이 제공되지 않습니다. 멤버십 가입 후 이용해주세요." disabled
+                        <%}%>
+                        <%if(user.membership){%>
+                            placeholder="타래의 마지막 트윗 주소를 적어주세요. 여러 타래를 진행할 경우 ,로 구분합니다." 
+                        <%}%>
+
+                     <%}%>></textarea>
+                </div>
+            </div>
+
+    </div>
+</div>
+</form>
+<div class="modal" id="modal">
+    <div class="confirm modal-box">
+        <div class="modal-title">
+
+            <i class="fa-brands fa-twitter"></i>크림 버스터즈 개시!
+        </div>
+        <div class="modal-content">
+            괜찮겠어? 크림 버스터즈는 한번 달리면 멈추지 않는 버스터즈인데...
+        </div>
+        <div class="btn-list">
+            <div class="btn modal-btn back" style="background: #cae5ff; color:#248ed0" onclick="modal_close()">뒤로</div>
+            <div class="btn modal-btn confirm post" style="background:#248ed0; color:white" onclick="startDelete()">확인
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+
+<%-include ('../layout/footer.ejs') %>
+
+
+<%if(user !=undefined && recent_data!=undefined ){%>
+    <script>
+        let option = <%-JSON.stringify(recent_data.option)%>;
+        let keys = Object.keys(option);
+        for (let i = 0; i < keys.length; i++) {
+            let key = keys[i];
+            let element = document.getElementsByName(key)[0];
+            if (element) {
+                if (option[key] == 'on') {
+                    element.checked = true;
+                    if (key == 'mode_night') {
+                        set_dark();
+                    }
+                }
+                else {
+                    element.value = option[key]
+                    if(key=='recent') {
+                        document.querySelector(".range-value div").style.marginTop = -40*option[key] + "px";
+                    }
+                    if(key=='recent_night') {
+                        document.querySelector(".range-value.night div").style.marginTop = -40*option[key] + "px";
+                    }
+                }
+            }
+        }
+    </script>
+<%}%> 
+
+
+
+
+
+
+<script>
+
+function form_reset(){
+    remove_dark();
+    document.getElementById('statusDelete').reset();
+}
+
+
+    document.getElementById('submit').onclick = function () {
+    <%if (typeof user != 'undefined') {%>
+        modalShow();
+     <%}else{%>
+        window.onload = popup_message("로그인 후 이용이 가능합니다.", " <%=msgColor%>");
+        <%}%>
+    };
+
+    function startDelete() {
+        modal_close();
+        document.getElementById('statusDelete').submit();
+
+    }
+    
+</script>

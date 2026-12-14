@@ -1,0 +1,98 @@
+<%title='휘핑 ORPG 명령어 편집기 : 이미지 매크로 제작'%>
+    <%view='desc'%>
+    <%headerTitle='headerSplit'%>
+<%-include ('../layout/header.ejs') %>
+<%if(!user ||  !user.membership){%>
+
+    <div class="membership-notice editor box">
+        <div class="title">
+            <i class="fa-solid fa-microphone"></i>이용 가능 범위 안내
+            <div class="description">멤버십 가입자에게 제공되는 기능입니다.</div>
+        </div>
+    </div>
+
+    <a href="https://whippy.postype.com/membership_plans/54881" target="_blank">
+        <div class="membership-notice editor box" style="padding:0px">
+        <div class="data list ">
+            <div class="data type">
+                <i class="fa-solid fa-wallet"></i>&nbsp 멤버십 가입하기
+            </div>
+            <div class="data type value">
+                <i class="fa-solid fa-angle-right"></i>
+            </div>
+        </div>
+    </div>
+    </a>
+
+    <%}%>
+
+
+<div class="editor box">
+    <form method="POST" id="macro">
+        <div class="editor-list">
+            <div class="option-list desc-btn btn" onclick="modalShow()">
+                <div class="option-item">
+                    <div class="option-item title"><i class="fa-solid fa-circle-question"></i>사용법</div>
+                    <div class="option-item detail">―구글 드라이브를 이용합니다. 사용 전 필히 이미지의 공개범위를 확인해주세요.</div>
+                </div>
+                <div class="option-link">
+                    <i class="fa-solid fa-angle-right"></i>
+                </div>
+            </div>
+
+        </div>
+        <div class="editor-list">
+
+            <div class="option-list">
+                <div class="option-item">
+                    <div class="option-item title"><i class="fa-solid fa-dice-d20"></i>ROLL20 명령어 설정</div>
+                    <div class="option-item detail">―매크로의 앞에 desc 명령어가 생성됩니다.</div>
+                </div>
+                <input type="checkbox" id="switch" name="desc" class="option input switch">
+                <label for="switch" class="switch_label">
+                    <span class="onf_btn"></span>
+                </label>
+            </div>
+        </div>
+        <hr class="editor-line">
+        <div class="editor-list">
+            <textarea name="url" id="text" class="text" rows="15" placeholder="구글 드라이브 링크를 입력해주세요."></textarea>
+        </div>
+    </form>
+</div>
+
+
+<div class="modal" id="modal">
+    <div class="modal-box container">
+        <div class="modal-content">
+            <div class="modal-title main-title">
+                <i class="fa-solid fa-circle-question"></i>사용법
+            </div>
+            <div class="modal-title sub">
+                구글 드라이브를 이용합니다.
+            </div>
+        </div>
+
+        <div class="modal-content">
+            <p>ROLL20에서 이미지를 채팅창에 출력하기 위한 매크로를 제작할 수 있습니다.<br><br><br></p>
+            <img src="/img/desc/manual/1.png">
+            <p>사용하실 이미지를 구글 드라이브에 업로드합니다.<br>이때 모든 이미지는 '전체공개'로 업로드합니다.<br><br><br></p>
+            <img src="/img/desc/manual/2.png">
+            <p>원하는 이미지를 모두 선택하신 후 공유버튼을 클릭합니다.<br>이때 매크로의 순서는 파일 제목의 오름차순입니다.<br><br><br></p>
+            <img src="/img/desc/manual/3.png">
+            <p> 링크 복사 후 복사된 링크를 그대로 입력해주세요.
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<%-include ('../layout/footer.ejs') %>
+
+    <script>
+        document.getElementById('submit').onclick = function () {
+            document.getElementById('macro').submit();
+            return false;
+        };
+
+</script>

@@ -1,0 +1,118 @@
+<%title='휘핑 로그 백업 도우미 : EPUB 제작'%>
+    <%view='log'%>
+    <%headerTitle='headerSplit'%>
+<%-include ('../layout/header.ejs') %>
+<frame-options disabled="true"/>
+<link rel="stylesheet" href="/css/style.epub.css">
+<script type="text/javascript" src="/se2/js/service/HuskyEZCreator.js" charset="utf-8"></script>
+<%if(!user ||  !user.membership){%>
+    <div class="membership-notice log-box box ">
+        <div class="title">
+            <i class="fa-solid fa-microphone"></i>이용 가능 범위 안내
+            <div class="description">멤버십 가입자에게 제공되는 기능입니다.</div>
+        </div>
+    </div>
+
+    
+    <a href="https://whippy.postype.com/membership_plans/54881" target="_blank">
+        <div class="membership-notice log-box box" style="padding:0px">
+        <div class="data list ">
+            <div class="data type">
+                <i class="fa-solid fa-wallet"></i>&nbsp 멤버십 가입하기
+            </div>
+            <div class="data type value">
+                <i class="fa-solid fa-angle-right"></i>
+            </div>
+        </div>
+    </div>
+    </a>
+<%}%>
+
+
+<div class="editor box">
+
+    <form method="POST" id="epub" enctype="multipart/form-data">
+        <div class="editor-list">
+            <input type="text" name="title" id = "edit-title" class="title" rows="1" maxlength="30" placeholder="제목을 입력하세요.">
+            <input type="text" name="author" class="author" rows="1" maxlength="30" placeholder="시나리오 라이터의 이름을 입력하세요.">
+        </div>
+        <hr class="editor-line">
+        <div class="editor-list">
+
+            <div class="option-list">
+                <div class="option-item">
+                    <div class="option-item title"><i class="fa-solid fa-feather-pointed"></i>이름 넓이 설정</div>
+                    <div class="option-item detail">―캐릭터의 이름 넓이를 설정할 수 있습니다.</div>
+                </div>
+
+                <div class="range">
+                    <div class="value">
+                        <div style="text-align: center;"></div>
+                    </div>
+                    <div class="range-input">
+                        <input type="range" id="edit-name" name="word" min="3" max="10" value="5" step="1">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <hr class="editor-line">
+
+        <div class="editor-list">
+
+            <div class="option-value">
+                <i class="fa-solid fa-chalkboard-user"></i> <input type="text" name="gmpc" class="author" rows="1"
+                    maxlength="30" placeholder="GM(NPC) 이름">
+            </div>
+            <div class="option-value">
+                <i class="fa-solid fa-users"></i><input type="text" name="pc" class="author" rows="1" maxlength="30"
+                    placeholder="PC 이름">
+            </div>
+
+
+            <div class="time-option">
+                <div class="option-value">
+                    <i class="fa-solid fa-calendar"></i><input type="text" name="term" class="author" rows="1"
+                        maxlength="30" placeholder="플레이 기간">
+                </div>
+                <div class="option-value">
+                    <i class="fa-solid fa-clock"></i><input type="text" name="time" class="author" rows="1"
+                        maxlength="30" placeholder="소요 시간">
+                </div>
+                <div class="epub-btn btn epub-preview">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+
+        </div>
+        <hr class="editor-line">
+        <div class="editor-list">
+            <textarea name="log" id="log" rows="20" cols="1000">플레이 로그를 복사해주세요.</textarea>
+        </div>
+        <input type="file" id="cover" name="cover" accept="image/*" style="display: none;">
+        <div class="editor-list epub-btn-list">
+            <div class="filebox box">
+                <div class="filename" id="filename">표지 파일 없음</div><i class="fa-solid fa-xmark btn" id="deleteCover"></i>
+            </div>
+            <label class="epub-btn btn cover-upload" for="cover">
+                <i class="fa-solid fa-image"></i>
+            </label>
+        </div>
+    </form>
+</div>
+
+<div class="modal" id="modal-preview">
+    <div class="container modal-box">
+        <div id="epub-preview"></div>
+    </div>
+</div>
+
+<%-include ('../layout/footer.ejs') %>
+
+<script>
+    document.getElementById('submit').onclick = function () {
+        oEditors.getById["log"].exec("UPDATE_CONTENTS_FIELD", []);
+        document.getElementById('epub').submit();
+    };
+
+</script>

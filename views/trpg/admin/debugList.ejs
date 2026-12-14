@@ -1,0 +1,141 @@
+<%title='휘핑 ORPG 서포트 서비스'%>
+    <%view='oauth'%>
+    <%headerTitle='headerAdmin'%>
+<%-include ('../layout/header.ejs') %>
+<link rel="stylesheet" href="/css/style.admin.css">
+
+<div class="admin-box">
+    <%if(typeof user != 'undefined'){%>
+        <%-include ('../index/userProfile.ejs')%>
+</div>
+
+<div class="admin-box box">
+    <div class="db-list">
+ 
+            <div class="data-manage-list">
+                <form class="data-manage" name="search" action="/oauth/admin/debug/list/1">
+                    <div class="search">
+                        <div class="search-box box">
+                            <input type="text" name="keyword" class="input-data" rows="1" wrap="off" id="debug-search-keyword" placeholder="검색창" value="<%-query.keyword%>">
+                        </div>
+                        <div class="login-button button theme" id="debug-search">검색</div>
+                    </div>
+                    <div class>TOTAL <b><%=data.totalDocs%></b></div>
+         
+                        <div class="profile text friends login-button theme" style="width: fit-content; margin:0" onclick="destroy_all_debug()">
+                            <b>전체 삭제</b>
+                          </div>
+                </form>
+                <div class="paging">
+                    <div class="pagination">
+        
+                        <%let preNum = parseInt(parseInt((data.page-1)/5)*5-5+1) %>
+                        <%let nextNum = parseInt(parseInt((data.page-1)/5)*5+5+1) %>
+        
+                        <%if(preNum>0){%>
+                        <a href="/oauth/admin/debug/list/1<%=search_url%>"><i class="fa-solid fa-angles-left"></i></a>
+                        <a href="/oauth/admin/debug/list/<%=preNum+search_url%>"><i class="fa-solid fa-angle-left"></i></a>
+                        <%}%>
+        
+                        <% for (var i=0; i<5; i++){%>
+                            <%let num = parseInt((data.page-1)/5)*5+i+1 %>
+                            <%if(num<=data.totalPages){%>
+                                <a href="/oauth/admin/debug/list/<%=num+search_url%>" 
+                                 <%if(num==data.page){%>
+                                     class="active"
+                                      <%}%>
+                                ><%=num%></a>
+                                <%}%>
+                        <%}%>
+        
+                        <%if(nextNum<=data.totalPages){%>
+                        <a href="/oauth/admin/debug/list/<%=nextNum+search_url%>"><i class="fa-solid fa-angle-right"></i></a>
+                        <a href="/oauth/admin/debug/list/<%=data.totalPages+search_url%>"><i class="fa-solid fa-angles-right"></i></a>
+                        <%}%>
+                      </div>
+                </div>
+            </div>
+            <%if(data.docs.length!=0){%>
+        
+            <% for (var i=0; i<data.docs.length; i++){%>
+                <div style="position: relative;">
+                <div class="profile-card box">
+                    <div class="profile-data-docs">
+                        <div class="error info">
+                            <div class="profile text error terminate">
+                                <b>NO.<%=data.pagingCounter+i%></b>
+                             </div>
+                            <div class="profile screen_name">
+                                <div class="profile text name">
+                                        <%=data.docs[i].ip%>
+                                </div>
+                            </div>
+                            <div class="profile text error">
+                                <b>ERROR</b>&nbsp;<%=data.docs[i].err%>
+                            </div>
+                            <div class="profile text error">
+                                <b>STACK</b>&nbsp;<%-data.docs[i].errstack.replace(/\n/g, '<br>')%>
+                            </div>
+                            <div class="profile text error">
+                                <b>TIMESTAMP</b>&nbsp;<%=(data.docs[i].time).toLocaleString('ko-KR')%>&nbsp;
+                            </div>
+                        </div>
+                
+                    </div>
+                        <div class="profile btn logout"  onclick="destory_debug('<%=data.docs[i]._id%>')">
+                            <i class="fa-solid fa-trash"></i>
+                        </div>
+                </div>
+            </div>
+        
+            <%}%>
+        
+            <div class="paging">
+                <div class="pagination">
+                    <%if(preNum>0){%>
+                    <a href="/oauth/admin/debug/list/1<%=search_url%>"><i class="fa-solid fa-angles-left"></i></a>
+                    <a href="/oauth/admin/debug/list/<%=preNum+search_url%>"><i class="fa-solid fa-angle-left"></i></a>
+                    <%}%>
+    
+                    <% for (var i=0; i<5; i++){%>
+                        <%let num = parseInt((data.page-1)/5)*5+i+1 %>
+                        <%if(num<=data.totalPages){%>
+                            <a href="/oauth/admin/debug/list/<%=num+search_url%>" 
+                             <%if(num==data.page){%>
+                                 class="active"
+                                  <%}%>
+                            ><%=num%></a>
+                            <%}%>
+                    <%}%>
+    
+                    <%if(nextNum<data.totalPages){%>
+                    <a href="/oauth/admin/debug/list/<%=nextNum+search_url%>"><i class="fa-solid fa-angle-right"></i></a>
+                    <a href="/oauth/admin/debug/list/<%=data.totalPages+search_url%>"><i class="fa-solid fa-angles-right"></i></a>
+                    <%}%>
+                  </div>
+            </div>
+        
+        <%}%>
+        <%if(data.docs.length==0){%>
+            <div class="profioe-card box" style="text-align:center; padding:20px">
+                데이터가 존재하지 않습니다.
+              </div>
+        <%}%>
+        
+        </div>
+        
+<%}%>
+
+<script>
+document.getElementById('debug-search').onclick = function () {
+    search.submit();
+};
+
+
+</script>
+
+<script src="/scripts/admin.js"></script>
+
+<%-include ('../layout/footer.ejs') %>
+
+

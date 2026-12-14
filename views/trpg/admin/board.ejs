@@ -1,0 +1,74 @@
+<%title='휘핑 ORPG 서포트 서비스' %>
+<%view='oauth' %>
+<%headertitle='headerAdmin' %>
+<%-include ('../layout/header.ejs') %>
+<link rel="stylesheet" href="/css/style.admin.css">
+<div class="account box">
+	<div class="editor card box">
+		<div class="list title-list">
+			<div class="title terminate" style="margin-right:10px">
+				<b><%=data.type%></b>
+			</div>
+			<div class="title">
+				<%-data.title%>
+			</div>
+            <div class="profile btn logout"  onclick="destroy_board('<%=data._id%>')">
+                <i class="fa-solid fa-xmark"></i>
+            </div>
+		</div>
+		<div class="list">
+			<div class="profile text screen_name" style="font-size:15px">
+				<b><%=data.name%></b> @<%=data.username%><%if(data.membership){%>
+
+			</div>
+			<div class="profile text screen_name" style="font-size:15px">
+				<i class="fa-solid fa-crown"></i><%=data.class%>
+				<%}%>
+				<%if(!data.membership){%>
+				<i class="fa-solid fa-gift"></i>FREE<%}%>
+			</div>
+		</div>
+		<hr class="hr-line">
+		<div class="list"  style="padding: 30px 15px;">
+			<div class="text">
+				<%-data.text%>
+			</div>
+		</div>
+		<div class="list">
+			<div class="text create_at">
+				<%=(data.time).toLocaleString('ko-Kr')%>
+			</div>
+		</div>
+
+     
+	</div>
+
+	<form method="POST" id="recommand">
+		<div class="editor card box">
+			<div class="list">
+				<b>To </b><%=data.email || "주소없음"%>
+			</div>
+			<hr class="hr-line">
+					 
+			<div class="list">
+				<textarea name="text" id="text" class="text" rows="20"
+					placeholder="답변 작성하기" style="font-size:inherit"></textarea>
+			</div>
+
+		</div>
+
+
+	</form>
+
+
+    <a href="javascript:history.back()">
+    <div class="text profile friends login-button theme" style="width: fit-content; margin-right: auto; display: inline-block;">
+        <b>목록</b>
+      </div>
+    </a>
+    
+</div>
+
+<script src="/scripts/admin.js"></script>
+
+<%-include ('../layout/footer.ejs') %>

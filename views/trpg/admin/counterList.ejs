@@ -1,0 +1,177 @@
+<%title='휘핑 ORPG 서포트 서비스'%>
+<%view='oauth'%>
+<%headerTitle='headerAdmin'%>
+<%-include ('../layout/header.ejs') %>
+<link rel="stylesheet" href="/css/style.admin.css">
+
+<div class="admin-box">
+    <%if(typeof user != 'undefined'){%>
+    <%-include ('../index/userProfile.ejs')%>
+</div>
+
+<div class="admin-box box">
+    <div class="db-list">
+        <div class="data-manage-list">
+            <form class="data-manage" name="search" action="/oauth/admin/counter">
+                <div class="date-counter">
+                    <a href="/oauth/admin/counter?date=<%=date_data.yesterday%>"><i class="fa-solid fa-angle-left terminate"></i></a> <%=date%> <a href="/oauth/admin/counter?date=<%=date_data.tomorrow%>"><i class="fa-solid fa-angle-right terminate"></i></a>
+                </div>
+
+                <div class="search">
+                    <div class="search-box box">
+                        <input type="date" name="date" class="input-data" rows="1" wrap="off" id="debug-search-keyword" placeholder="검색창" value="<%-query.date||date_data.today%>">
+                    </div>
+                    <div class="login-button button theme" id="debug-search">검색</div>
+                </div>
+            </form>
+        </div>
+        <%if(counter){%>
+        <div class="data-manage-list box" style="text-align:center">
+                <div class="profile info">
+                        <div class="profile text name">
+                            방문자수
+                        </div>
+                </div>
+
+                <div class="profile info">
+                    <div class="">
+                        <b>TODAY</b>&nbsp;<%=counter.today%>
+                    </div>
+                    <div class="">
+                        <b>TOTAL</b>&nbsp;<%=counter.total%>
+                    </div>
+                </div>
+        </div>
+        <%}%>
+        <%if(data.length!=0){%>
+        <div class="data-manage-list  box">
+            <div class="counter-data">
+                <div class="counter-list">
+                    <div class="counter-item">
+                        <div class="counter-value">
+                            <b>URL</b>
+                        </div>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-value">
+                            <b>TODAY</b>
+                        </div>
+                        <div class="counter-value">
+                            <b>TOTAL</b>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="option-line">
+            <div class="counter-data">
+            <% for (var i=0; i<data.length; i++){%>
+            <div class="counter-list">
+                <div class="counter-item">
+                    <div class="counter-value">
+                        <%=data[i].url%>
+                    </div>
+                </div>
+                <div class="counter-item">
+
+                    <div class="counter-value">
+                        <%=data[i].today%>
+                    </div>
+                    <div class="counter-value">
+                        <%=data[i].total%>
+                    </div>
+                </div>
+            </div>
+            <%}%>
+        </div>
+    </div>
+
+    <div class="data-manage-list  box">
+        <div class="counter-data">
+            <div class="counter-list">
+                <div class="counter-item">
+                    <div class="counter-value">
+                        <b>TYPE</b>
+                    </div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-value">
+                        <b>TODAY</b>
+                    </div>
+                    <div class="counter-value">
+                        <b>TOTAL</b>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <hr class="option-line">
+    
+        <div class="counter-data">
+            <div class="counter-list">
+                <div class="counter-item">
+                    <div class="counter-value">
+                        STATUS
+                    </div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-value">
+                        <%=twitData.statusCnt%>
+                    </div>
+                    <div class="counter-value">
+                        <%=twitData.statusAll%>
+                    </div>
+                </div>
+            </div>
+
+
+    <div class="counter-list">
+        <div class="counter-item">
+            <div class="counter-value">
+                FAVORITE
+            </div>
+        </div>
+        <div class="counter-item">
+
+            <div class="counter-value">
+                <%=twitData.favoCnt%>
+            </div>
+            <div class="counter-value">
+                <%=twitData.favoAll%>
+
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<%}%>
+<%if(data.length==0){%>
+<div class="profioe-card box" style="text-align:center; padding:20px">
+    데이터가 존재하지 않습니다.
+</div>
+<%}%>
+        
+</div>
+        
+<%}%>
+
+<script>
+    document.getElementById('debug-search').onclick = function() {
+        search.submit();
+    };
+
+    const radio_list = document.getElementsByClassName('input');
+
+    function sumbit_form() {
+        search.submit();
+
+    }
+
+    for (btn of radio_list) {
+        btn.addEventListener('click', sumbit_form, false)
+    }
+</script>
+
+<script src="/scripts/admin.js"></script>
+
+<%-include ('../layout/footer.ejs') %>

@@ -1,0 +1,162 @@
+<%title='휘핑 ORPG 서포트 서비스'%>
+    <%view='oauth'%>
+    <%headerTitle='headerAdmin'%>
+<%-include ('../layout/header.ejs') %>
+<link rel="stylesheet" href="/css/style.admin.css">
+
+<div class="admin-box">
+    <%if(typeof user != 'undefined'){%>
+        <%-include ('../index/userProfile.ejs')%>
+</div>
+
+<div class="admin-box box">
+    <div class="db-list">
+ 
+            <div class="data-manage-list">
+                <form class="data-manage" name="search" action="/oauth/admin/board/list/1">
+                    <div class="search">
+                        <div class="search-box box">
+                            <input type="text" name="keyword" class="input-data" rows="1" wrap="off" id="debug-search-keyword" placeholder="검색창" value="<%-query.keyword%>">
+                        </div>
+                        <div class="login-button button theme" id="debug-search">검색</div>
+                    </div>
+                    <div class>TOTAL <b><%=data.totalDocs%></b></div>
+                </form>
+                <div class="paging">
+                    <div class="pagination">
+        
+                        <%let preNum = parseInt(parseInt((data.page-1)/5)*5-5+1) %>
+                        <%let nextNum = parseInt(parseInt((data.page-1)/5)*5+5+1) %>
+        
+                        <%if(preNum>0){%>
+                        <a href="/oauth/admin/board/list/1<%=search_url%>"><i class="fa-solid fa-angles-left"></i></a>
+                        <a href="/oauth/admin/board/list/<%=preNum+search_url%>"><i class="fa-solid fa-angle-left"></i></a>
+                        <%}%>
+        
+                        <% for (var i=0; i<5; i++){%>
+                            <%let num = parseInt((data.page-1)/5)*5+i+1 %>
+                            <%if(num<=data.totalPages){%>
+                                <a href="/oauth/admin/board/list/<%=num+search_url%>" 
+                                 <%if(num==data.page){%>
+                                     class="active"
+                                      <%}%>
+                                ><%=num%></a>
+                                <%}%>
+                        <%}%>
+        
+                        <%if(nextNum<=data.totalPages){%>
+                        <a href="/oauth/admin/board/list/<%=nextNum+search_url%>"><i class="fa-solid fa-angle-right"></i></a>
+                        <a href="/oauth/admin/board/list/<%=data.totalPages+search_url%>"><i class="fa-solid fa-angles-right"></i></a>
+                        <%}%>
+                      </div>
+                </div>
+            </div>
+            <%if(data.docs.length!=0){%>
+        
+            <% for (var i=0; i<data.docs.length; i++){%>
+       
+                <div class="profile-card box">
+                <div class = "relative">
+
+                    <a href="/oauth/admin/board/<%=data.docs[i]._id%>">
+                    <div class="profile-data-docs">
+
+                        <div class="profile info">
+                                <div class="profile text error terminate">
+                                    <b>NO.<%=data.pagingCounter+i%></b>
+                                 </div>
+                            <div class="profile screen_name">
+                                <div class="profile text name" >
+                                    <%=data.docs[i].title||"제목없음"%> <%if(data.docs[i].confirm){%><div class='profile text screen_name terminate'><b>답변 완료</b></div><%}%>
+                                </div>
+                            </div>
+                        </div>
+
+                
+                        <div class="profile info">
+                            <div class="profile text screen_name">
+                               
+                                 <b>작성자 </b> <%=data.docs[i].name%>  @<%=data.docs[i].username%>
+                            </div>
+                            <div class="profile text screen_name">
+                                <%if(data.docs[i].membership){%>
+                                    <i class="fa-solid fa-crown"></i><%=data.docs[i].class%>
+                                <%}%>
+                                <%if(!data.docs[i].membership){%>
+                                    <i class="fa-solid fa-gift"></i>FREE
+                                <%}%>
+                            </div>
+                        </div>
+                
+                        <div class="profile info">
+                            <%if(data.docs[i].email){%>
+                            <div class="profile text friends">
+                                <b>이메일</b>&nbsp;<%=data.docs[i].email%>
+                            </div>
+                            <%}%>
+          
+                            <div class="profile text friends">
+                                <b>작성시간</b>&nbsp;<%=data.docs[i].time.toLocaleString('ko-Kr')%>
+                            </div>
+                         
+                        </div>
+                    </div>
+                </a>
+                        <div class="profile btn logout"  onclick="destroy_board('<%=data.docs[i]._id%>')">
+                            <i class="fa-solid fa-trash"></i>
+                        </div>
+                </div>
+            </div>
+        
+        
+            <%}%>
+        
+            <div class="paging">
+                <div class="pagination">
+                    <%if(preNum>0){%>
+                    <a href="/oauth/admin/board/list/1<%=search_url%>"><i class="fa-solid fa-angles-left"></i></a>
+                    <a href="/oauth/admin/board/list/<%=preNum+search_url%>"><i class="fa-solid fa-angle-left"></i></a>
+                    <%}%>
+    
+                    <% for (var i=0; i<5; i++){%>
+                        <%let num = parseInt((data.page-1)/5)*5+i+1 %>
+                        <%if(num<=data.totalPages){%>
+                            <a href="/oauth/admin/board/list/<%=num+search_url%>" 
+                             <%if(num==data.page){%>
+                                 class="active"
+                                  <%}%>
+                            ><%=num%></a>
+                            <%}%>
+                    <%}%>
+    
+                    <%if(nextNum<data.totalPages){%>
+                    <a href="/oauth/admin/board/list/<%=nextNum+search_url%>"><i class="fa-solid fa-angle-right"></i></a>
+                    <a href="/oauth/admin/board/list/<%=data.totalPages+search_url%>"><i class="fa-solid fa-angles-right"></i></a>
+                    <%}%>
+                  </div>
+            </div>
+        
+        <%}%>
+        <%if(data.docs.length==0){%>
+            <div class="profioe-card box" style="text-align:center; padding:20px">
+                데이터가 존재하지 않습니다.
+              </div>
+        <%}%>
+        
+        </div>
+        
+<%}%>
+
+<script>
+document.getElementById('debug-search').onclick = function () {
+    search.submit();
+};
+
+
+</script>
+
+<script src="/scripts/admin.js"></script>
+
+<%-include ('../layout/footer.ejs') %>
+
+

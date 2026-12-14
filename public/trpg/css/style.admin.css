@@ -1,0 +1,355 @@
+.admin-box{
+    margin:auto;
+    max-width:800px
+}
+
+
+/* data */
+
+.db-list{
+    padding:20px;
+}
+
+.data.type.text{
+    font-size: 15px;
+    font-weight: 300;
+    display: block;
+    margin: 10px 0;
+    padding: 0px 20px 10px;
+}
+.data.type.value{
+    font-size: 20px;
+    font-weight: 300;
+}
+
+
+
+.profile-data-docs{
+    max-width:100%;
+}
+
+.profile-data{
+    width:100%;
+    overflow: hidden;
+    
+}
+
+.btn-list{
+    display:flex;
+}
+
+.terminate{
+    color:#a0c3db;
+}
+
+
+.error-code{
+    color:rgb(185, 0, 0);
+}
+
+.highlight {
+    display: initial;
+    background: #ffffa3;
+}
+
+
+.error.info{
+    margin:20px;
+    overflow: hidden;
+    word-break: break-all;
+    text-overflow: ellipsis;
+}
+.profile.info{
+    margin:20px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.profile.text{
+    text-overflow: ellipsis;
+    overflow: hidden;
+    display: block;
+    margin-right: 5px;
+}
+.profile.text.name{
+    align-items: center;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.profile.text.date{
+    text-align: right;
+    font-size: 12px;
+    font-weight: 200;
+}
+
+.profile.text.date.dm{
+    text-align: left;
+    font-size: 12px;
+    font-weight: 200;
+}
+.screen_name{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.info.dm{
+    text-align: right;
+}
+
+
+.profile.text.class{
+    margin:5px auto;
+    font-weight: 500;
+    font-size: 18px;
+}
+.profile.text.screen_name{
+    font-size: 15px;
+    font-weight: 300;
+}
+.profile.btn i{
+    color:black;
+    font-size: 35px;
+}
+.data.list{
+    display: flex;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 500;
+    padding: 10px 20px;
+    justify-content: space-between;
+}
+
+.profile-list{
+    padding:20px;
+}
+.profile-card{
+
+    text-align: left;
+    max-width:700px;
+    display: flex;
+    margin: 50px auto;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.profile-card.tweet{
+    max-width: 500px;
+}
+.data.type{
+    letter-spacing: -1px;
+    font-weight: 500;
+    font-size:20px;
+    display: inline-block;
+}
+
+.profile.btn{
+    font-size: 20px;
+    display: flex;
+}
+
+
+.profile.btn.logout{
+    display: flex;
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 10px;
+
+}
+.logout i{
+    font-size: unset !important;
+}
+
+
+.option-line{
+    border: 0;
+    height:1px;
+    margin:0;
+    background-color:  rgba(209, 213, 219, 0.3);
+}
+
+
+.show-twit{
+    padding:20px
+}
+
+  
+ .profile.image.show{
+    width: 60px;
+    height:60px;
+    margin-right:10px;
+}
+
+
+.profile.info.show{
+    text-align: left;
+}
+
+.profile.text.error{
+    margin:10px auto;
+}
+
+.twit-data.show{
+   overflow-wrap: anywhere;
+   text-align: left;
+   font-size: 18px;
+   padding:20px 0px;
+}
+
+.twit-info.show{
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+}
+.interactive{
+   display: flex;
+   align-items: center;
+   justify-content: flex-start; 
+}
+.rt.info.show, .favo.info.show{
+   font-size: 18px;
+   display: flex;
+   align-items: center;
+   justify-content: flex-start;
+   margin-right: 20px;
+}
+
+.show>.created_at{
+   font-size: 15px;
+}
+
+.create_at{
+    color:#818181;
+}
+
+.date-counter{
+    font-weight: 700;
+    font-size: 25px;
+    letter-spacing: -1px;
+}
+
+.counter-value{
+    margin: auto 10px;
+    display:inline-block;
+    min-width: 50px;
+}
+.counter-data{
+    padding:20px;
+
+}
+.counter-list{
+    margin: 5px auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.date-counter i{
+    font-size:20px;
+    margin:5px;
+}
+
+
+.data-manage-list{
+
+    margin: 30px auto;
+    max-width: 700px;
+  }
+  .data-manage{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .data-manage .search-box{
+    padding:5px
+  } 
+  
+  .data-manage-list .search{display: inline-flex;
+    align-items: center;
+  } 
+  
+  .data-manage-list .button{
+    font-size:15px;
+    margin-left: 5px;
+    padding: 5px 20px;
+  }
+  
+  .paging{
+    margin-top:20px;
+  }
+  
+  .pagination {
+    display: inline-block;
+  }
+  
+  .pagination a {
+    color: black;
+    float: left;
+    padding: 4px 8px;
+    margin:5px;
+    text-decoration: none;
+    border-radius:5px;
+  }
+  
+  .pagination a.active {
+    background-color: #a0c3db;
+    color: white;
+  }
+  
+  .pagination a:hover:not(.active) {background-color: white;}
+  
+  
+  .pagination i{
+    color:black
+  }
+
+  
+.option-radio{
+    font-weight: 700;
+    color: #a0c3db;
+    background-color: white;
+    width: 55px;
+    float: left;
+    letter-spacing: -1px;
+    cursor: pointer;
+    border-top:1px solid #a0c3db;
+    border-bottom:1px solid #a0c3db;
+
+    }
+.option-radio>i{
+    color:inherit
+}
+.option-radio:first-of-type{
+    border-left:1px solid #a0c3db;
+
+    padding-left:5px;
+    border-radius: 30px 0 0 30px;
+}
+
+.option-radio:last-of-type{
+    border-right:1px solid #a0c3db;
+
+    padding-right:5px;
+    border-radius: 0 30px 30px 0;
+}
+
+
+input:checked + .option-radio {
+    color:white;
+    background-color:#a0c3db;
+}
+
+.option-radio:hover{
+    transition: all 0.2s ease-in;
+    background-color:#a0c3db;
+    color:white;
+}
+
+
+.input {
+    
+    display: none;
+}

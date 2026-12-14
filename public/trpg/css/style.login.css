@@ -1,0 +1,36 @@
+/*배경 교체*/
+/* default*/
+
+
+
+
+/*login */
+
+.login-box{
+    max-width: 500px;
+    margin:auto;
+}
+
+.data.description {
+    font-size: 15px;
+    font-weight: 300;
+}
+
+.eyes i{
+    color:black;
+    cursor:pointer;
+    
+}
+.fa-angle-right{
+    color:black;
+}
+.data.login{
+    margin:20px 0 ;
+}
+.input-data{
+    border: 0;
+    background: transparent;
+    font-size: 15px;
+    width: 100%;
+    font-weight: 100;
+}

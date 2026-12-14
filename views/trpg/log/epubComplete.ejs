@@ -1,0 +1,32 @@
+
+<%title='휘핑 로그 백업 도우미 : EPUB 제작'%>
+    <%view='log'%>
+    <%headerTitle='headerIndex'%>
+<%-include ('../layout/header.ejs') %>
+
+    <div class="epub box btn" id="epub-download">
+        <div class="epub-data btn">
+            <div class="epubdown-thumbnail">
+                <img src="/file/<%=user.profile.id%>/Images/cover.jpg">
+            </div>
+            <div class="epubdown-info">
+                <div class="epubdown-title data" id="epub-title">
+                    <%=data.title%>
+                </div>
+                <div class="epubdown-author data">
+                    <%=data.player%>
+                </div>
+                <div class="epubdown-date data">
+                    <%=data.date%> 제작
+                </div>
+                <div class="epubdown-user data">
+                    @<%=user.profile.displayName%>
+                </div>
+            </div>
+        </div>
+        <div class="epub-download">
+            <i class="fa-solid fa-angle-right"></i>
+        </div>
+    </div>
+<%-include ('../layout/footer.ejs') %>
+<script src="/scripts/FileSaver.js"></script>

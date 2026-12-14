@@ -1,0 +1,128 @@
+<%title='휘핑 로그 백업 도우미 : 로그 편집'%>
+<%view='log'%>
+<%headerTitle='headerSplit'%>
+<%-include ('../layout/header.ejs') %>
+<script type="text/javascript" src="/se2/js/service/HuskyEZCreator.js" charset="utf-8"></script>
+<link rel="stylesheet" href="/css/style.page.css">
+<form method="POST" id="pageLog">
+
+
+
+<!--account info -->
+
+    <div class="page-data">
+        <div class="page-item page-option-list">
+
+            <div class="page-option box">
+
+  <div class="data card box">
+                <div class="data list">
+                    <div class="data type" id="mode-icon">
+                        <i class="fa-solid fa-cloud-sun"></i> 로그 버전 설정
+                        <div class="option-item description"> ROLL20. ver<div
+                                class="option-item manual" id="mode"
+                                description="ROLL20.ver과 EPUB.ver를 고를 수 있습니다."><i
+                                    class="fa-regular fa-circle-question"></i></div>
+                        </div>
+                    </div>
+                    <div class="data type">
+                        <input type="checkbox" id="switch_dark" name="mode_night"class="input switch">
+                        <label for="switch_dark" class="switch_label mini">
+                            <span class="onf_btn mini"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+          <div class="page-option box page-option-item">
+
+            <div class="option-list">
+                <div class="data list">
+                    <div class="data type" id="mode-icon">
+                        <i class="fa-solid fa-cloud-sun"></i> 아바타 표시
+                        <div class="option-item description">저널의 아바타를 표시합니다.<div
+                                class="option-item manual" id="mode"
+                                description="ROLL20.ver과 EPUB.ver를 고를 수 있습니다."><i
+                                    class="fa-regular fa-circle-question"></i></div>
+                        </div>
+                    </div>
+                    <div class="data type">
+                        <input type="checkbox" id="switch_dark" name="mode_night"class="input switch">
+                        <label for="switch_dark" class="switch_label mini">
+                            <span class="onf_btn mini"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="data card box">
+                <div class="data list">
+                    <div class="data type" id="mode-icon">
+                        <i class="fa-solid fa-cloud-sun"></i> 아바타 모양
+                        <div class="option-item description"> 아바타를 원형으로 표시합니다.<div
+                                class="option-item manual" id="mode"
+                                description="ROLL20.ver과 EPUB.ver를 고를 수 있습니다."><i
+                                    class="fa-regular fa-circle-question"></i></div>
+                        </div>
+                    </div>
+                    <div class="data type">
+                        <input type="checkbox" id="switch_dark" name="mode_night"class="input switch">
+                        <label for="switch_dark" class="switch_label mini">
+                            <span class="onf_btn mini"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data card box btn" onclick="form_reset()">
+                <div class="data list">
+                    <div class="data type">
+                        <i class="fa-solid fa-rotate-left"></i> 미리보기
+                        <div class="option-item description">현재 페이지를 미리볼 수 있습니다.
+                        </div>
+                    </div>
+                    <div class="data type">
+                        <i class="fa-solid fa-angle-right" style="color:inherit;"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+         </div>
+
+<!--deleteSettng -->
+
+
+
+            <!--day-->
+
+            <div class="page-item page-log box">
+                <textarea name="log" id="log" rows="30" cols="1000">플레이 로그를 복사해주세요.</textarea>
+            </div>
+            
+            <!--night-->
+   
+    </div>
+
+</form>
+<div class="modal" id="modal">
+    <div class="confirm modal-box">
+        <div class="modal-title">
+
+            <i class="fa-brands fa-twitter"></i>크림 버스터즈 개시!
+        </div>
+        <div class="modal-content">
+            괜찮겠어? 크림 버스터즈는 한번 달리면 멈추지 않는 버스터즈인데...
+        </div>
+        <div class="btn-list">
+            <div class="btn modal-btn back" style="background: #cae5ff; color:#248ed0" onclick="modal_close()">뒤로</div>
+            <div class="btn modal-btn confirm post" style="background:#248ed0; color:white" onclick="startDelete()">확인
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+
+<%-include ('../layout/footer.ejs') %>

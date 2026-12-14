@@ -1,0 +1,139 @@
+<%title='휘핑 핸드아웃 제작소'%>
+<%view='handout'%>
+<%headerTitle='headerComplete'%>
+<%-include ('../layout/header.ejs') %>
+
+
+<div class="template-list box">
+    <%if(template.lenght!=0){%>
+        <% for (var i=0; i<template.length; i++){%>
+            <div class="template-item">
+                <div class="template-form copy-tippy">
+                    <%-template[i]%>
+                    <div class="template-copyright">쥬나(@zyuna_zyuna) / 휘핑 ORPG 서포트 사이트 제작</div>
+                </div>
+                <div class="template-info box">
+                    <div class="template-info-list title copy-tippy btn">
+                        <div class="option name">
+                            <i class="fa-solid fa-thumbtack"></i>
+                            <div class="title-text">
+                                <%-template_title[i]%>
+                            </div>
+                        </div>
+                    </div>
+                    <hr class="hr-line">
+
+                    <div class="template-info-list option copy copy-tippy btn">
+                        <div class="option name">
+                            <i class="fa-solid fa-clipboard"></i>
+                            핸드아웃 복사하기
+                        </div>
+                        <i class="fa-solid fa-angle-right"></i>
+                    </div>
+                    <hr class="hr-line">
+                    <div class="template-info-list option download btn">
+                        <div class="option name">
+                            <i class="fa-solid fa-download"></i>
+                            핸드아웃 이미지 다운로드
+                        </div>
+                        <i class="fa-solid fa-angle-right"></i>
+                    </div>
+                    <hr class="hr-line">
+                    <div class="template-info-list detail">완성된 핸드아웃을 클릭하면 핸드아웃을 복사할 수 있습니다.<br>핸드아웃의 제목을 클릭하면 핸드아웃의 제목을 복사할 수 있습니다.
+                    </div>
+                </div>
+            </div>
+        <%}%>
+    <%}%>
+</div>
+
+
+
+<%-include ('../layout/footer.ejs') %>
+
+<%if(typeof user !='undefined'&&user.membership){%>
+<script>
+$(document).on("click", ".template-info-list.download.btn", function () {
+  $('#loading').addClass("show");
+  html2canvas(document.getElementsByClassName("template-form")[$(".template-info-list.download.btn").index(this)], {
+    allowTaint: true,
+    useCORS: true,
+    backgroundColor: null
+  }).then(canvas => {
+
+    const newElement = document.createElement('a');
+    canvas.crossorigin = "anonymous"
+    newElement.href = canvas.toDataURL("image/png");
+
+    var titleElement = document.getElementsByClassName("title-text");
+    let titleText = titleElement[$(".template-info-list.download.btn").index(this)].innerText;
+
+    newElement.download = titleText + '.png';
+    newElement.click()
+
+    $('#loading').removeClass("show");
+    window.onload = popup_message(titleText + ".png 다운로드 완료", "#655c8a")
+
+  });
+});
+
+
+function getImageFile(element) {
+  return new Promise(resolve => {
+    html2canvas(element, {
+      allowTaint: true,
+      useCORS: true,
+      backgroundColor: null
+    }).then(canvas => {
+      canvas.crossorigin = "anonymous";
+      var titleElement = document.getElementsByClassName("title-text");
+      let titleText = titleElement[$(".template-form").index(element)].innerText;
+      resolve({ title: titleText + ".png", url: canvas.toDataURL("image/png").replace('data:image/png;base64', "") })
+    });
+  })
+}
+
+async function downloadHandoutALl() {
+
+  var zip = new JSZip();
+  const form_list = document.getElementsByClassName("template-form");
+
+  for (const element of Array.from(form_list)) {
+    let data = await getImageFile(element);
+    zip.file(data.title, data.url, { base64: true });
+  }
+
+  zip.file("휘핑 핸드아웃 제작소 안내사항.txt", "1. ORPG용, ROLL20 기준으로 제작된 템플릿입니다. 휘핑 ORPG 서포트 사이트(trpg.whippy.kr)에서 제작하는 모든 템플릿의 저작권은 '쥬나 @zyuna_zyuna'에게 있습니다.\n2. 제작된 핸드아웃 이미지의 가공은 템플릿 구매자에 한합니다.\n3. 이하 제작된 핸드아웃 이미지의 사용 범위는 쥬나(https://zyuna-trpg.postype.com)의 공지를 따릅니다.");
+
+  zip.generateAsync({ type: "blob" })
+    .then(function (content) {
+      saveAs(content, "핸드아웃 이미지__휘핑 핸드아웃 제작소.zip");
+    });
+
+  $('#loading').removeClass("show");
+  window.onload = popup_message("핸드아웃 일괄 다운로드 완료", "#655c8a")
+}
+
+</script>
+
+<script src="/scripts/jszip.js"></script>
+<script src="/scripts/FileSaver.js"></script>
+
+
+<%}else{%>
+
+    <script>
+        $(document).on("click", ".template-info-list.download.btn", function () {
+            window.onload = popup_message("멤버십 미가입자는 이미지 다운로드 기능이 제공되지 않습니다.", "#655c8a")
+        });
+        
+        function downloadHandoutALl(){
+            setTimeout(() => {
+            $('#loading').removeClass("show");
+            }, 100);
+            window.onload = popup_message("멤버십 미가입자는 이미지 다운로드 기능이 제공되지 않습니다.", "#655c8a")
+        }
+        </script>
+
+ <%}%>
+

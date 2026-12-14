@@ -1,0 +1,94 @@
+<%title='크림 버스터즈 : 휘핑 트윗 청소기'%>
+    <%view='twit'%>
+    <%headerTitle='headerTwit'%>
+<%-include ('../layout/header.ejs') %>
+
+
+<%if(typeof user != 'undefined' && !user.membership){%>
+    <div class="membership-notice location-account box" style="padding:20px;">
+        <div class="title">
+            <i class="fa-solid fa-microphone"></i>이용 가능 범위 안내
+            <div class="description">멤버십 미가입자는 위치 변경 기능이 제공되지 않습니다.<br>멤버십 가입 후 사용이 가능합니다.</div>
+        </div>
+    </div>
+
+    <a href="https://whippy.postype.com/membership_plans/54881" target="_blank">
+        <div class="membership-notice location-account data list box">
+            <div class="data type">
+                <i class="fa-solid fa-wallet"></i>&nbsp 멤버십 가입하기
+            </div>
+            <div class="data type value">
+                <i class="fa-solid fa-angle-right"></i>
+            </div>
+        </div>
+    </a>
+
+    <%}%>
+
+
+<div class="location-account box">
+    <%if(typeof user != 'undefined'){%>
+    <%-include ('../index/userProfile.ejs') %>
+    <%-include ('../index/userProfileData.ejs')%>
+    <%}%>
+    <%if(typeof user == 'undefined'){%>
+    <%-include ('../index/visitProfile.ejs') %>
+    <%}%>
+
+    <%if(typeof user != 'undefined'){%>
+        <form method="POST" id="location" name="location">
+        <div class="data card box">
+            <div class="data list">
+                <div class="data type">
+                    <i class="fa-solid fa-location-dot"></i>LOCATION
+                </div>
+            </div>
+            <hr class="option-line">
+            <div class="location text">
+                <%=user.profile._json.location%>
+            </div>
+        
+        </div>
+        <div class="data card box">
+            <div class="data list">
+                <div class="data type">
+                    <i class="fa-solid fa-pen"></i> EDIT LOCATION
+                </div>
+        
+            </div>
+            <hr class="option-line">
+        
+            <div class="data list">
+                <textarea name="location" id="location-text" rows="5" maxlength="150"  placeholder="수정할 위치를 적어주세요. 최대 150자까지 기입이 가능합니다." 
+                <%if(typeof user !='undefined' ){%>
+                    <%if(!user.membership){%>
+                         disabled
+                    <%}%>
+                 <%}%>
+                 ></textarea>
+                <div class="text-cnt"><div id="currentCnt">0</div>/150</div>
+         
+            </div>
+        </div>
+
+        </form>
+        <%if(user.membership){%>
+        <div class="login-button theme">수정하기</div>
+        <%}%>
+    <%}%>
+
+</div>
+
+<%-include ('../layout/footer.ejs') %>
+
+
+<script>
+    document.getElementById('submit').onclick = function() {
+        document.getElementById('location').submit();
+        return false;
+    };
+    
+    document.getElementsByClassName('login-button')[0].onclick = function(){
+        document.getElementById('location').submit();
+    }
+</script>

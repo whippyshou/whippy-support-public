@@ -1,0 +1,155 @@
+<%title='휘핑 핸드아웃 제작소'%>
+    <%view='handout'%>
+    <%headerTitle='headerList'%>
+
+<%-include ('../layout/header.ejs') %>
+<%thumbLabel=id.replace("v","")+'_1' %>
+
+
+<%if(!user ||  !user.membership){%>
+    <div class="membership-notice handout-notice box ">
+        <div class="title">
+            <i class="fa-solid fa-microphone"></i>이용 가능 범위 안내
+            <div class="description">멤버십 미가입자는 1회에 최대 5개의 핸드아웃을 제작할 수 있습니다.<br>멤버십 가입시 갯수 제한 없이 제작 및 이미지 다운로드가 가능합니다.</div>
+        </div>
+    </div>
+
+    
+    <a href="https://whippy.postype.com/membership_plans/54881" target="_blank">
+        <div class="membership-notice handout-notice box" style="padding:0px">
+        <div class="data list ">
+            <div class="data type">
+                <i class="fa-solid fa-wallet"></i>&nbsp 멤버십 가입하기
+            </div>
+            <div class="data type value">
+                <i class="fa-solid fa-angle-right"></i>
+            </div>
+        </div>
+    </div>
+    </a>
+<%}%>
+
+
+
+
+
+<form action="/handout/complete" id="handout" method="POST">
+
+    <input type="hidden" id="template-id" name="id" value="<%=id%>">
+    <div class="handout-editor" id="handout-editor">
+        <div class="handout-box">
+            <div class="handout box">
+                <div class="handout-element title"><i class="fa-solid fa-thumbtack"></i>
+                    <input type="text" name="title" id="handout-title" class="handout-data handout-title" rows="1" wrap="off"
+                        placeholder="핸드아웃 제목">
+                </div>
+                <div class="handout-element trigger">
+                    <input type="text" name="trigger" id="handout-trigger" class="handout-data handout-trigger" rows="1" wrap="off"
+                        placeholder="핸드아웃 부연 설명">
+                </div>
+                <hr class="hr-line">
+                <div class="handout-element desc">
+                    <textarea name="desc" id="handout-desc" class="handout-data handout-desc" rows="9"
+                        placeholder="핸드아웃의 내용을 입력해주세요."></textarea>
+                </div>
+                <div class="handout-element template-preview"><i class="fa-solid fa-arrow-up-right-from-square"></i>미리보기</div>
+                <input type="hidden" class="handout-value" name="num" value="<%=thumbLabel%>">
+
+                <div class="handout-element template btn">
+                    <img class="template btn template-thumbnail" onclick="modalShow()"
+                        src="/img/handout/thumbnail/<%=thumbLabel%>.png">
+                </div>
+            </div>  
+            <div class="handout-btn-list">
+                <img class="handout-btn btn delete" src="/img/handout/btn/delete.png">
+            </div>
+        </div>
+
+
+
+    </div>
+</form>
+
+<%-include ('./template/'+id+'List.ejs') %>
+
+<div class="modal" id="modal-preview">
+    <div id="template-preview"></div>
+</div>
+
+
+<%if(typeof user !='undefined'&&user.membership){%>
+<script>
+
+function add_handout() {
+  $("#handout-editor").append(handoutElement);
+  let preview_icon = document.getElementsByClassName('handout-element template-preview')
+  tippy(preview_icon[preview_icon.length-1], {
+  content: '클릭시 출력될 핸드아웃을 미리 확인할 수 있습니다.',
+  offset: [0, 0],
+  theme: 'handout',
+  hideOnClick: true,
+  animation: 'shift-away'
+})
+
+}
+</script>
+    
+    <%}else{%>
+<script>
+    function add_handout() {
+        let handoutCnt = document.getElementsByClassName('handout-box')
+        if (handoutCnt.length > 4)
+            window.onload = popup_message("멤버십 미가입자는 1회에 최대 5개의 핸드아웃을 제작할 수 있습니다.", "#655c8a")
+        else {
+            $("#handout-editor").append(handoutElement);
+            let preview_icon = document.getElementsByClassName('handout-element template-preview')
+            tippy(preview_icon[preview_icon.length - 1], {
+                content: '클릭시 출력될 핸드아웃을 미리 확인할 수 있습니다.',
+                offset: [0, 0],
+                theme: 'handout',
+                hideOnClick: true,
+                animation: 'shift-away'
+            })
+        }
+    }
+</script>
+<%}%>
+
+<script>
+
+const handoutElement = `
+<div class="handout-box">
+    <div class="handout box">
+        <div class="handout-element title"><i class="fa-solid fa-thumbtack"></i>
+            <input type="text" name="title" id="handout-title" class="handout-data handout-title" rows="1" wrap="off"
+                placeholder="핸드아웃 제목">
+        </div>
+        <div class="handout-element trigger">
+            <input type="text" name="trigger" id="handout-trigger" class="handout-data handout-trigger" rows="1"
+                wrap="off" placeholder="핸드아웃 부연 설명">
+        </div>
+        <hr class="hr-line">
+        <div class="handout-element desc">
+            <textarea name="desc" id="handout-desc" class="handout-data handout-desc" rows="10"
+                placeholder="핸드아웃의 내용을 입력해주세요."></textarea>
+        </div>
+        <div class="handout-element template-preview"><i class="fa-solid fa-arrow-up-right-from-square"></i>미리보기</div>
+        <input type="hidden" class="handout-value" name="num" value="<%=thumbLabel%>">
+
+        <div class="handout-element template btn">
+            <img class="template btn template-thumbnail" onclick="modalShow()"
+                src="/img/handout/thumbnail/<%=thumbLabel%>.png">
+        </div>
+    </div>
+    <div class="handout-btn-list">
+        <img class="handout-btn btn delete" src="/img/handout/btn/delete.png">
+    </div>
+</div>
+`
+
+document.getElementById('submit').onclick = function () {
+    document.getElementById('handout').submit();
+};
+</script>
+
+<%-include ('../layout/footer.ejs') %>

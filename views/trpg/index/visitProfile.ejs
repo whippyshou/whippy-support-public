@@ -1,0 +1,31 @@
+
+    <div class="id card box" id="login">
+        <a href="/oauth/login">
+        <div class="card content">
+            <div class="profile-data">
+                <div class="profile image">
+                    <img src="/img/oauth/tmpProfile.jpg">
+                </div>
+                <div class="profile info">
+                        <div class="profile text name">
+                            로그인이 필요합니다
+                        </div>
+                    <div class="profile text screen_name">
+                        anonymous@whippy.kr
+                    </div>
+                </div>
+            </div>
+            <div class="profile btn">
+                <i class="fa-solid fa-angle-right" style="color:inherit"></i>
+            </div>
+        </div>
+        </a>
+    </div>
+    
+
+<script>
+    
+$(document).on("click", "#login", function (event) {
+    $('#loading').addClass("show");
+});
+</script>

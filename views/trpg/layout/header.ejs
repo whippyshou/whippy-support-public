@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700;900&display=swap"
+    rel="stylesheet">
+
+    <%if( typeof user == 'undefined' || !user.membership ){%> 
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3875457679144246"
+    crossorigin="anonymous">
+    </script>
+    <%}%>
+  <link href="/icon/css/all.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-latest.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/tippy.js@6/animations/shift-away.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css" rel="stylesheet" />
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta http-equiv="imagetoolbar" content="no">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+    <%if(view=='twit'){%> 
+    <meta property="og:image" content="https://trpg.whippy.kr/img/twit_preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@whippyshou">
+    <meta name="twitter:title" content="크림 버스터즈">
+    <meta name="twitter:description" content="트윗 청소기, 마음 청소기, 위치 변경 서비스 제공">
+
+    <%}else{%>
+        <meta property="og:image" content="https://trpg.whippy.kr/img/preview.png">
+        <meta name="description" content="ORPG 진행용 스크립트, 매크로, 핸드아웃 제작 및 트위터 계정 관리 서비스">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:creator" content="@whippyshou">
+        <meta name="twitter:title" content="크림 ORPG 서포트 서비스">
+        <meta name="twitter:description" content="RPG 진행용 스크립트, 매크로, 핸드아웃 제작 및 트위터 계정 관리 서비스">
+    <%}%>
+
+    <title><%=title%></title>
+    
+    <link rel="SHORTCUT ICON" href="/img/hwasa.ico">
+    
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/style.modal.css">
+    <link rel="stylesheet" href="/css/style.profile.css">
+    <link rel="stylesheet" href="/css/style.menu.css">
+    <link rel="stylesheet" href="/css/style.<%=view%>.css">
+
+</head>
+
+
+<body>
+    <div class="header">
+        <div class="navi-bar">
+            <a href="/oauth">
+                <%if(typeof user != 'undefined'){%> 
+                    <div class="btn login "><img alt="프로필" src="/img/<%=view%>/btn/profile.png"></div>
+                    <%}%>
+                <%if(typeof user == 'undefined'){%> 
+                <div class="btn login "><img alt="로그인" src="/img/<%=view%>/btn/login.png"></div>
+                <%}%>
+            </a>
+            <div class="navi-mid">
+                <%-include ('../'+view+'/header/'+headerTitle+'.ejs') %>
+            </div>
+            <a href="https://whippy.postype.com/" target="_blank">
+                <div class="btn postype"><img alt="포스타입" src="/img/<%=view%>/btn/postype.png"></div>
+            </a>
+          
+        </div>
+    </div>
+    
+    <div class="container">
+        <a href="/<%=view%>" id="banner-link" ><img class="logo" src="/img/<%=view%>/logo.png"></a>
+        <div class="main">

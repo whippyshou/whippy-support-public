@@ -1,0 +1,72 @@
+<%title='휘핑 ORPG 명령어 편집기 : 스크립트 제작'%>
+    <%view='desc'%>
+    <%headerTitle='headerSplit'%>
+<%-include ('../layout/header.ejs') %>
+
+<div class="membership-notice editor box">
+    <div class="title">
+        <i class="fa-solid fa-microphone"></i>이용 가능 범위 안내
+        <div class="description">멤버십 가입자에게 제공되는 기능입니다.</div>
+    </div>
+</div>
+<div class="editor box">
+    <form method="POST" id="script">
+        <div class="editor-list">
+            <input type="text" name="title" class="title" rows="1" maxlength="30" placeholder="제목을 입력하세요.">
+            <input type="text"  name="author" class="author" rows="1" maxlength="30"
+                placeholder="시나리오 라이터의 이름을 입력하세요.">
+        </div>
+        <hr class="editor-line">
+        <div class="editor-list">
+            <div class="option-list">
+                <div class="option-item">
+                    <div class="option-item title"><i class="fa-solid fa-dice-d20"></i>ROLL20 명령어 설정</div>
+                    <div class="option-item detail">―체크할 경우 문장 앞에 자동으로 desc 명령어가 생성됩니다.</div>
+                </div>
+                <input type="checkbox" id="switch" name="desc" class="option input switch">
+                <label for="switch" class="switch_label">
+                    <span class="onf_btn"></span>
+                </label>
+            </div>
+            <div class="option-list">
+                <div class="option-item">
+                    <div class="option-item title"><i class="fa-solid fa-feather-pointed"></i>문장 길이 설정</div>
+                    <div class="option-item detail">―문장을 나눌 때의 기준 글자 수를 설정할 수 있습니다.</div>
+                </div>
+
+                <div class="range">
+                    <div class="value">
+                        <div style="text-align: center;"></div>
+                    </div>
+                    <div class="range-input">
+                        <input type="range"  id="desc" name="word" min="10" max="60" value="0" step="5">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <hr class="editor-line">
+
+        <div class="editor-list">
+            <input type="text" name="gmpc" class="charactor" rows="1" maxlength="30" placeholder="GMPC(NPC) 이름">
+            <input type="text" name="pc" class="charactor" rows="1" maxlength="30" placeholder="PC 이름">
+        </div>
+
+        <hr class="editor-line">
+        
+        <div class="editor-list">
+            <textarea name="text" id="text" class="text" rows="20"
+                placeholder="시나리오 본문을 입력하세요. &#13;&#10;PDF를 복사해서 생기는 자동 줄바꿈(엔터 오류)도 자동으로 수정합니다."></textarea>
+        </div>
+
+    </form>
+</div>
+
+<%-include ('../layout/footer.ejs') %>
+
+<script>
+    document.getElementById('submit').onclick = function() {
+        document.getElementById('script').submit();
+        return false;
+    };
+</script>

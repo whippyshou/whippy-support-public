@@ -1,0 +1,101 @@
+<%title='휘핑 ORPG 서포트 서비스'%>
+    <%view='oauth'%>
+    <%headerTitle='headerAdmin'%>
+<%-include ('../layout/header.ejs') %>
+<link rel="stylesheet" href="/css/style.admin.css">
+
+<div class="admin-box">
+    <%if(typeof user != 'undefined'){%>
+        <%-include ('../index/userProfile.ejs')%>
+</div>
+
+
+<div class="admin-box box">
+    
+    <a href="/oauth/admin/counter">
+        <div class="menu-list box">
+            <div class="menu-element">
+                <div class="menu-title"> <i class="fa-solid fa-users-rays"></i>방문자수</div>
+                <div class="menu-description">―방문자수 확인</div>
+            </div>
+            <div class="menu-link btn">
+                <i class="fa-solid fa-angle-right"></i>
+            </div>
+        </div>
+    </a>
+
+    <a href="/oauth/admin/user">
+        <div class="menu-list box">
+            <div class="menu-element">
+                <div class="menu-title"> <i class="fa-solid fa-user"></i> 회원 명단</div>
+                <div class="menu-description">―회원 명단 관리</div>
+            </div>
+            <div class="menu-link btn">
+                <i class="fa-solid fa-angle-right"></i>
+            </div>
+        </div>
+    </a>
+
+    <a href="/oauth/admin/code">
+        <div class="menu-list box">
+            <div class="menu-element">
+                <div class="menu-title"> <i class="fa-solid fa-key"></i> 코드 명단</div>
+                <div class="menu-description">―발급 코드 관리</div>
+            </div>
+            <div class="menu-link btn">
+                <i class="fa-solid fa-angle-right"></i>
+            </div>
+        </div>
+    </a>
+
+    <a href="/oauth/admin/board">
+        <div class="menu-list box">
+            <div class="menu-element">
+                <div class="menu-title"> <i class="fa-solid fa-comment-dots"></i> 문의 명단</div>
+                <div class="menu-description">―문의 리스트 확인</div>
+            </div>
+            <div class="menu-link btn">
+                <i class="fa-solid fa-angle-right"></i>
+            </div>
+        </div>
+    </a>
+
+    <a href="/oauth/admin/debug">
+        <div class="menu-list box">
+            <div class="menu-element">
+                <div class="menu-title"> <i class="fa-solid fa-triangle-exclamation"></i> 오류 명단</div>
+                <div class="menu-description">―오류 확인</div>
+            </div>
+            <div class="menu-link btn">
+                <i class="fa-solid fa-angle-right"></i>
+            </div>
+        </div>
+    </a>
+
+    
+    <a href="/twit/location">
+        <div class="menu-list box">
+            <div class="menu-element">
+                <div class="menu-title"><i class="fa-solid fa-microphone-lines"></i> 공지 명단</div>
+                <div class="menu-description">―공지 수정 가능</div>
+            </div>
+            <div class="menu-link btn">
+                <i class="fa-solid fa-angle-right"></i>
+            </div>
+        </div>
+    </a>
+
+
+
+
+
+
+    <%}%>
+
+
+</div>
+
+
+<%-include ('../layout/footer.ejs') %>
+
+

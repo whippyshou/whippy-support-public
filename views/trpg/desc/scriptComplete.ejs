@@ -1,0 +1,113 @@
+<%title='휘핑 ORPG 명령어 편집기 : 스크립트 제작'%>
+<%view='desc'%>
+<%headerTitle='headerComplete'%>
+<%-include ('../layout/header.ejs') %>
+
+<div class="script box">
+    <div class="scenario-info box">
+       <div id="text-title" class="title"><%=script.title%></div>
+       <div id="text-author" class="author">w. <%=script.author%></div>
+       <div id="text-info"><br>휘핑 ORPG 명령어 편집기 powered by 휘핑(@whippyshou)</div>
+    </div>
+
+<% for (text of script.text){%>
+    <div class="desc-item">
+        <div class="edit">
+            <div class="del desc-btn btn"><i class="fa-solid fa-xmark"></i></div>
+            <div class="add desc-btn btn"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="cmd-type">
+            <select name="cmd">
+                <option value="-">-</option>
+                <option value="DESC"
+                <%if (script.desc){%>
+                    selected
+                <%}%>
+                >DESC</option>
+                <option value="EMAS">EMAS</option>
+                <option value="AS">AS</option>
+            </select>
+        </div>
+      
+        <div class="text script">
+            <input type="text" class="desc-element box " rows="1" wrap="off" placeholder="추가할 스크립트를 적어주세요." value="<%=text%>">
+            <div class="copy desc-btn btn copy-tippy "><i class="fa-solid fa-clipboard"></i>
+            </div>
+        </div>
+    </div>
+    <%}%>
+</div>
+
+<%-include ('../layout/footer.ejs') %>
+
+<script>
+    window.onload = popup_message("명령어 편집이 완료되었습니다.", "#f3a165")
+
+</script>
+
+<%if(user && user.membership){%>
+<script>
+    document.getElementById('download').onclick = exportTableToCsv
+    async function exportTableToCsv() {
+        let title = document.getElementById('text-title').innerText;
+        let author = document.getElementById('text-author').innerText;
+
+        let filename = title + ":: 휘핑 스크립트 편집기.txt"
+
+        var BOM = "\uFEFF";
+        var desc_list = document.getElementsByClassName("desc-element");
+        var descCmdElement = document.getElementsByName("cmd");
+
+        const cmdList = ['', '/desc ', '/emas " " ', '/as " " ']
+
+        var csvString = BOM + "휘핑 ORPG 명령어 편집기\r\npowered by 휘핑(@whippyshou)\r\n사용에 대해 생기는 책임은 휘핑이 지지 않습니다.\r\n문의는 twitter: @whippyshou 혹은 email: whippyshou@gmail.com로 부탁드립니다.\r\n\r\n" + title + "\r\n" + author + "\r\n\r\n";
+        for (var i = 0; i < desc_list.length; i++) {
+            csvString = csvString + cmdList[descCmdElement[i].selectedIndex] + desc_list[i].value
+            csvString = csvString + "\r\n";
+        }
+        if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+            var blob = new Blob([decodeURIComponent(csvString)], {
+                type: 'text/csv;charset=utf8'
+            });
+            window.navigator.msSaveOrOpenBlob(blob, filename);
+
+
+        } else if (window.Blob && window.URL) {
+            var blob = new Blob([csvString], {
+                type: 'text/csv;charset=utf8'
+            });
+            var csvUrl = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.setAttribute('style', 'display:none');
+            a.setAttribute('href', csvUrl);
+            a.setAttribute('download', filename);
+            document.body.appendChild(a);
+            a.click()
+            a.remove();
+
+        } else {
+            var csvData = 'data:application/csv;charset=utf-8,' + encodeURIComponent(csvString);
+            var blob = new Blob([csvString], {
+                type: 'text/csv;charset=utf8'
+            });
+            var csvUrl = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.setAttribute('style', 'display:none');
+            a.setAttribute('target', '_blank');
+            a.setAttribute('href', csvData);
+            a.setAttribute('download', filename);
+            document.body.appendChild(a);
+            a.click()
+            a.remove();
+        }
+        window.onload = popup_message("다운로드가 완료되었습니다.", "#f3a165");
+  
+    }
+</script>
+<%}else{%>
+<script>
+    document.getElementById('download').onclick = function(){
+        window.onload = popup_message("멤버십 가입자에게 제공되는 옵션입니다.", "#f3a165");
+    }
+</script>
+<%}%>

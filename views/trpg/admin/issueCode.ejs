@@ -1,0 +1,66 @@
+<%title='휘핑 ORPG 서포트 서비스'%>
+    <%view='oauth'%>
+    <%headerTitle='headerAdmin'%>
+<%-include ('../layout/header.ejs') %>
+
+
+<div class="account box">
+    <%-include ('../index/userProfile.ejs') %>
+    <form method="POST" id="code">
+        <div class="data card box">
+            <div class="data list">
+                <div class="data type last">
+                    <i class="fa-solid fa-envelope"></i> EMAIL
+                </div>
+                <div class="data type value description">
+                    이메일 주소 작성.
+                </div>
+            </div>
+            <hr class="option-line">
+            <div class="data list ">
+                <input type="email" name="email" class="input-data" rows="1" wrap="off" placeholder="이메일 주소" value="">
+            </div>
+        </div>
+
+        <div class="data card box">
+            <div class="data list">
+                <div class="data type last">
+                    <i class="fa-solid fa-crown"></i> CLASS
+                </div>
+                <div class="data type value description">
+                    미기입시 MEMBERSHIP
+                </div>
+            </div>
+            <hr class="option-line">
+            <div class="data list ">
+                <input type="text" name="class" class="input-data" rows="1" wrap="off" placeholder="코드이름">
+            </div>
+        </div>
+    
+        <div class="data card box">
+            <div class="data list">
+                <div class="data type last">
+                    <i class="fa-solid fa-key"></i> CODE
+                </div>
+                <div class="data type value description">
+                    미기입시 랜덤 부여
+                </div>
+            </div>
+            <hr class="option-line">
+
+            <div class="data list">
+                <input type="text" name="code" id = "password" class="input-data password" rows="1" wrap="off" placeholder="인증코드" value="">
+            </div>
+        </div>
+    </form>
+
+    <div class="login-button theme">등록하기</div>
+</div>
+
+<%-include ('../layout/footer.ejs') %>
+
+<script>
+    document.getElementsByClassName('login-button')[0].onclick = function(){
+        document.getElementById('code').submit();
+    }
+</script>

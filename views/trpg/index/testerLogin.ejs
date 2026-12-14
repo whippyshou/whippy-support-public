@@ -1,0 +1,62 @@
+<%title='휘핑 ORPG 서포트 서비스'%>
+<%view='index'%>
+<%test='TEST'%>
+
+<%headerTitle='headerLogin'%>  
+<%-include ('../layout/header.ejs') %>  <link rel="stylesheet" href="/css/style.login.css">
+
+
+<div class="login-box" >
+    <div class="membership-notice editor box">
+        <div class="title">
+            <i class="fa-solid fa-microphone"></i>클로즈 베타 테스트 진행중<br>
+            <div class="description">1차지인을 통해 패스워드를 확인할 수 있습니다.<br>차후 트위터 로그인을 통해 서비스를 이용하실 수 있습니다.</div>
+        </div>
+    </div>
+
+
+    <div class="data box login">
+        <a href="https://whippy-friends.herokuapp.com/home" target="_blank">
+        <div class="data list">
+            <div class="data type">
+                <i class="fa-solid fa-user-group"></i> 2차지인 확인페이지
+            </div>
+            <div class="data type value">
+                <i class="fa-solid fa-angle-right"></i>
+            </div>
+        </div>
+    </a>
+    </div>
+
+
+        <form method="POST" id="tester">
+            <div class="data box login">
+                <div class="data list">
+                    <div class="data type">
+                        <i class="fa-solid fa-key"></i> PASSWORD
+                    </div>
+                    <div class="data type value description">
+                        휘핑의 2차지인까지 접속이 가능합니다.
+                    </div>
+                </div>
+                <hr class="option-line">
+        
+                <div class="data list">
+                    <input type="password" name="password" id="password" class="input-data password" rows="1" wrap="off"
+                        placeholder="클로즈 베타 테스터용 비밀번호를 입력해주세요." value="">
+                    <div class="eyes">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                </div>
+            </div>
+        </form>
+</div>
+
+<script>
+    document.getElementById('submit').onclick = function() {
+        document.getElementById('tester').submit();
+        return false;
+    };
+</script>
+
+<%-include ('../layout/footer.ejs') %>

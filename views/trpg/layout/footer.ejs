@@ -1,0 +1,88 @@
+
+    </div>
+</div>
+<div class="footer">
+    <a href="https://twitter.com/whippyshou" target="_blank">
+        <div class="tag">powered by </div>
+        <div class="name">휘핑</div>
+    </a>
+    <div class="info"><a href="https://twitter.com/whippyshou" target="_blank"><b>Twitter</b> @whippyshou </a><b>E-mail</b> whippyshou@gmail.com</div>
+    <div class="info">Copyright 2022. WHIPPY all rights reserved.</div>
+    <div class="info"><div id="terms" class="policy btn">이용약관</div> | <div id="privacy" class="policy btn">개인정보처리방침</div></div>
+
+</div>
+
+
+
+<div class="modal" id="policy-modal">
+    <div class="container modal-box ">
+        <div class="modal-content">
+            <div class="modal-title main-title" id="policy-title">
+            </div>
+            <div class="modal-title sub" id="policy-subtitle"> 
+            </div>
+        </div>
+        <div class="modal-content" id="policy-modal-context">
+        </div>
+    </div>
+</div>
+
+
+
+<div id="loading">
+    <div class="sk-folding-cube">
+        <div class="sk-cube1 sk-cube"></div>
+        <div class="sk-cube2 sk-cube"></div>
+        <div class="sk-cube4 sk-cube"></div>
+        <div class="sk-cube3 sk-cube"></div>
+      </div>
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
+
+<script src="https://unpkg.com/@popperjs/core@2"></script>
+<script src="https://unpkg.com/tippy.js@6"></script>
+
+</body>
+
+</html>
+
+
+<script src="/scripts/script.js"></script>
+<script src="/scripts/<%=view%>.js"></script>
+
+<%if(view=='index'){msgColor="#a0c3db"}%>
+<%if(view=='desc'){msgColor="#f3a165"}%>
+<%if(view=='oauth'){msgColor="#a0c3dc"}%>
+<%if(view=='twit'){msgColor="#1ea0f0"}%>
+<%if(view=='log'){msgColor="#e3068c"}%>
+<%if(view=='handout'){msgColor="#655c8a"}%>
+
+<%if(typeof msg!='undefined'){%>
+    <%if(msg!='' && msg!=null){%>
+        <script>
+            window.onload = popup_message("<%=msg%>", "<%=msgColor%>")
+        </script>
+        <%msg=''%>
+    <%}%>
+<%}%>
+
+<%if(typeof alert!='undefined'){%>
+    <%if(alert!='' && alert!=null){%>
+        <script>
+             setTimeout(() => {
+            window.onload = popup_message("<%=alert%>", "<%=msgColor%>")
+            }, 500);
+        </script>
+        <%msg=''%>
+    <%}%>
+<%}%>
+
+
+<script>
+    $(document).on("click", ".lock", function (event) {
+    window.onload = popup_message("현재 준비중입니다.", "<%=msgColor%>")
+});
+</script>
+

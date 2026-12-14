@@ -1,0 +1,176 @@
+<%title='휘핑 ORPG 서포트 서비스'%>
+    <%view='oauth'%>
+    <%headerTitle='headerProfile'%>
+<%-include ('../layout/header.ejs') %>
+
+
+
+<div class="account box">
+
+    <%if(typeof user != 'undefined'){%>
+        <%-include ('../index/userProfile.ejs')%>
+        <%-include ('../index/userProfileData.ejs')%>
+    <%if(!user.membership){%>
+        <div class="data card box">
+            <a href="https://whippy.postype.com/membership_plans/54881" target="_blank">
+                <div class="data list">
+                    <div class="data type">
+                        <i class="fa-solid fa-wallet"></i>&nbsp 멤버십 가입하기
+                    </div>
+                    <div class="data type value">
+                        <i class="fa-solid fa-angle-right"></i>
+                    </div>
+                </div>
+            </a>
+            <hr class="option-line">
+
+            <a href="/oauth/code">
+                <div class="data list ">
+                    <div class="data type">
+                        <i class="fa-solid fa-user-plus"></i> 멤버십 코드등록
+                    </div>
+                    <div class="data type value">
+                        <i class="fa-solid fa-angle-right"></i>
+                    </div>
+                </div>
+            </a>
+        </div>
+    <%}%>
+
+    <%if(user.membership){%>
+        <div class="data card box btn">
+        <a href="/oauth/code">
+            <div class="data list ">
+                <div class="data type">
+                    <i class="fa-solid fa-user-plus"></i> 멤버십 코드 변경
+                </div>
+                <div class="data type value">
+                    <i class="fa-solid fa-angle-right"></i>
+                </div>
+            </div>
+        </a>
+        <hr class="option-line">
+            <div class="data list btn"  id="code-reissue" onclick="modalShow()">
+                <div class="data type">
+                    <i class="fa-solid fa-paper-plane"></i> 멤버십 코드 찾기
+                </div>
+                <div class="data type value">
+                    <i class="fa-solid fa-angle-right"></i>
+                </div>
+            </div>
+        </div>
+    <%}%>
+
+    <%if(user.class=='ADMIN'){%>
+        <a href="/oauth/admin">
+        <div class="data card box btn">
+            <div class="data list ">
+                <div class="data type">
+                    <i class="fa-solid fa-screwdriver-wrench"></i> 관리자 페이지
+                </div>
+                <div class="data type value">
+                    <i class="fa-solid fa-angle-right"></i>
+                </div>
+            </div>
+        </div>
+    </a>
+    <%}%>
+
+    <a href="/oauth/recommand">
+        <div class="data card box btn">
+            <div class="data list ">
+                <div class="data type">
+                    <i class="fa-solid fa-chalkboard"></i> 문의하기
+                </div>
+                <div class="data type value">
+                    <i class="fa-solid fa-angle-right"></i>
+                </div>
+            </div>
+        </div>
+    </a>
+
+    <%if(notice.getNotice(notice.data, "profile_notice")){%>
+    <div class="data card box">
+        <div class="data list ">
+            <div class="data type">
+                <i class="fa-solid fa-flag"></i> NOTICE
+            </div>
+      
+        </div>
+        <div class="data type text">
+           
+        </div>
+    </div>
+    <%}%>
+
+    <%}%>
+    <%if(typeof user == 'undefined'){%>
+        <%-include ('../index/visitProfile.ejs') %>
+
+        <div class="data card box">
+            <div class="data list">
+                <div class="data type">
+                    <i class="fa-solid fa-flag"></i> NOTICE
+                </div>
+            </div>
+            <div class="data type text">
+                <%-notice.getNotice(notice.data, "register_notice")%>
+            </div>
+        </div>
+        
+        <div class="data card box ">
+            <div class="data list">
+                <div class="data type">
+                    <i class="fa-solid fa-flag"></i> TERMS
+                </div>
+            </div>
+            <div class="data type text policy-box">
+      <%-include ('../../../config/trpg/terms.html') %>
+
+            </div>
+        </div>
+
+
+
+
+        <div class="data card box ">
+            <div class="data list">
+                <div class="data type">
+                    <i class="fa-solid fa-flag"></i> PRIVACY
+                </div>
+            </div>
+            <div class="data type text policy-box">
+      <%-include ('../../../config/trpg/privacy.html') %>
+
+            </div>
+        </div>
+
+    <%}%>
+</div>
+
+
+
+
+
+<div class="modal" id="modal">
+    <div class="confirm modal-box">
+        <div class="modal-title">
+                <i class="fa-solid fa-circle-exclamation"></i>멤버십 코드 찾기
+            </div>
+            <div class="modal-content">
+                가입 당시 기입하신 이메일로<br>멤버십 코드가 재발송됩니다.
+            </div>
+            <div class="btn-list">
+                <div class="btn modal-btn back" style="background: #cae5ff; color:#248ed0" onclick="modal_close()">뒤로</div>
+                <div class="btn modal-btn confirm" style="background:#ffb380; color:white" onclick="getCodeMail()">확인</div>
+            </div>
+
+        </div>
+
+
+    </div>
+</div>
+
+<%-include ('../layout/footer.ejs') %>
+
+

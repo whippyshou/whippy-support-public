@@ -1,0 +1,72 @@
+<%title='휘핑 ORPG 명령어 편집기 : 이미지 매크로 제작'%>
+<%view='desc'%>
+<%headerTitle='headerCompleteMacro'%>
+<%-include ('../layout/header.ejs') %>
+
+<div class="macro-list box">
+
+    <div class="macro-item-list">
+        <div class="macro-item box btn copy-tippy" onclick="copy_macro('<%=macro.action%>','x')">
+            <div class="option-list macro-option desc-btn">
+                <div class="option-description">
+                    <div class="option">
+                        <i class="fa-solid fa-clipboard-check"></i>통합 매크로
+                    </div>
+                </div>
+                <div class="option-link btn">
+                    <i class="fa-solid fa-angle-right"></i>
+                </div>
+    
+            </div>
+            <hr class="option-line">
+    
+            <div class="option-list macro">
+                <div class="option-description">
+                    <div class=" option"><i class="fa-solid fa-dice-d20"></i>DESC 추가</div>
+                </div>
+                <input type="checkbox" id="switch_x" class="option input switch mini" <%if (macro.desc){%>
+                checked
+                <%}%>>
+                    <label for="switch_x" class="switch_label mini">
+                        <span class="onf_btn mini"></span>
+                    </label>
+            </div>
+
+            <hr class="option-line">
+    
+            <div class="option-list text">ROLL20 액션 매크로 명령어입니다.<br>모든 이미지가 통합되어 있습니다.<br>클릭시 매크로가 복사됩니다.
+            </div>
+        </div>
+        
+    <% for (var i=0; i<macro.line.length; i++){%>
+        <div class="macro-item box">
+            <div class="macro-content btn desc-btn copy-tippy" onclick="copy_macro('<%=macro.line[i].script%>','<%=i%>')">
+                <img class="macro-img" src="<%=macro.line[i].link%>">
+                <div class="macro-title">
+                    <%=macro.line[i].title%>
+                </div>
+            </div>
+            <hr class="option-line">
+            <div class="option-list macro">
+                <div class="option-description">
+                    <div class="option"><i class="fa-solid fa-dice-d20"></i>DESC 추가</div>
+                </div>
+                <input type="checkbox" id="switch_<%=i%>" class="option input switch mini" <%if (macro.desc){%>
+                checked
+                <%}%>>
+                    <label for="switch_<%=i%>" class="switch_label mini">
+                        <span class="onf_btn mini"></span>
+                    </label>
+            </div>
+            <div class="option-list text">이미지 클릭시 매크로가 복사됩니다.
+            </div>
+        </div>
+        <%}%>
+    </div>
+</div>
+
+<%-include ('../layout/footer.ejs') %>
+
+<script>
+    window.onload = popup_message("이미지 매크로 제작이 완료되었습니다.", "#f3a165")
+</script>    

@@ -1,0 +1,228 @@
+<%title='크림 버스터즈 : 트위터 관리 시스템'%>
+    <%view='twit'%>
+    <%headerTitle='headerIndex'%>
+<%-include ('../layout/header.ejs') %>
+
+<div class="progress">
+
+    <div class="progress-container">
+        <div class="twit-item twit-progress box">
+            <div class="twit-notice">
+                <div class="option-title notice">
+                    <div class="title-text"><div id="process-type">
+                        <%if (deleteData.type == "status") {%>
+                            <i class="fa-brands fa-twitter"></i>트윗
+                            <% }else {%>
+                            <i class="fa-solid fa-heart"></i>마음
+                            <% }%>
+                </div><div id="ing"> 계산중...</div></div>
+                    <div class="description">창을 나가도 크림 버스터즈는 멈추지 않습니다.</div>
+                </div>
+            </div>
+
+            <a href="/twit/<%=deleteData.type%>"><div id="back-main">돌아가기</div></a>
+
+            <div class="twit-notice progress">
+                <div class="twit-notice data progress"> 
+                    <div class="description" id="percent">0%</div>
+                    <progress id="progress" value="0" max=
+                    <%if(deleteData.type == 'status'){%>
+                        <%=user.profile._json.statuses_count%>
+                    <%}else{%><%=user.profile._json.favourites_count%>
+                        <%}%>
+                    ></progress>
+                </div>
+            </div>
+        </div>
+    
+        <div class="twit-data">
+
+            <div class="twit-item progress-info box">
+
+                <%if(typeof user !='undefined' ){%>
+                    <%-include ('../index/userProfile.ejs') %>
+                    <%-include ('../index/userProfileData.ejs')%>
+                        <%}%>
+                <%if(typeof user=='undefined' ){%>
+                    <%-include ('../index/visitProfile.ejs') %>
+                <%}%>
+
+                <div class="data card box">
+                    <div class="data list">
+                        <div class="data type">
+                            <i class="fa-solid fa-location-arrow"></i>인식 트윗 갯수
+                        </div>
+                        <div id="allcnt">계산중...</div>
+                    </div>
+                    <div class="data type text">
+                        프로필에 표기된 트윗수와 실제 인식 트윗수는 비공개 계정의 트윗 등으로 차이가 날 수 있습니다.
+                    </div>
+                </div>
+
+
+                <table class="box progress-info">
+                    <th id ="remainicon"> <i class="fa-brands fa-twitter"></i></th>
+                    <th id ="delicon"><i class="fa-solid fa-eraser"></i></th>
+                    <th id ="erroricon"><i class="fa-solid fa-triangle-exclamation"></i></th>
+                    <th id ="passicon"><i class="fa-solid fa-right-long"></i></th>
+                    <tr>
+                        <td id ="remaincnt">0</td>
+                        <td id ="delcnt">0</td>
+                        <td id ="errcnt">0</td>
+                        <td id ="passcnt">0</td>
+                    </tr>
+                </table>
+             </div>
+                
+                <div class="twit-item progress-twit box">
+                    <div class="option-title">
+                        <i class="fa-brands fa-twitter"></i>진행중 트윗
+                        <div class="description">삭제중인 트윗입니다.</div>
+                    </div>
+                    <hr class="option-line">
+                    <div class="deleted-twit">
+                        <div class="twit-profile">
+                            <div class="profile-data">
+                                <div class="delete profile image">
+                                        <img id="profile" src="/img/oauth/tmpProfile.jpg">
+                                </div>
+                                <div class="profile info delete">
+
+                                   
+                                    <div class="profile screen_name delete">
+                                        <div class="profile text name" id="name">
+                                            익명 </div>
+                                        <div id="protected" class="protected" ><i class="fa-solid fa-lock"></i></div>
+                                    </div> 
+
+                                    <div class="profile text screen_name" id="screen_name">
+                                            @anonymous
+                                    </div>
+                                   
+                                </div>
+                            </div>
+                        </div>
+                        <div class="twit-data delete" id="twit-text">
+                            
+                        </div>
+
+                        <div class="twit-info delete" >
+                            <div class="interactive info">
+                           <div class="rt info"><i class="fa-solid fa-retweet"></i><div class="rt cnt" id="rt-cnt">0</div></div>
+                           <div class="favo info"><i class="fa-solid fa-heart"></i><div class="favo cnt" id="favo-cnt">0</div></div>
+                        </div>
+                        <div class="created_at" id="created-at">
+                            -
+                        </div>
+                        </div>
+
+                    </div>
+
+                    <div class="data list">
+                        <div class="data type">
+                            <i class="fa-solid fa-flag"></i> RESULT
+                        </div>
+                    </div>
+                    <div class="data type text info" id="twit-flag">
+                    </div>
+                </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="modal">
+    <div class="confirm modal-box">
+        <div class="modal-title">
+            <i class="fa-brands fa-twitter"></i>크림 버스터즈 소탕 완료!
+        </div>
+        <div class="modal-content">
+            크림 버스터즈의 작동이 종료되었습니다.
+        </div>
+        <div class="btn-list">
+     
+            <div class="btn modal-btn confirm" style="background:#248ed0; color:white" onclick="modal_close()">확인
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    setTimeout(function () {
+
+        var evtSourceData = new EventSource("/twit/<%=deleteData.type%>/delete/getdatalist");
+        evtSourceData.onmessage = function (eData) {
+            try {
+                if (JSON.parse(eData.data).done) {
+                    evtSourceData.close();
+                    let ing = document.getElementById('ing');
+                    ing.innerText = "청소 진행중...";
+
+                      let progress = document.getElementById('progress');
+                       progress.value = 0;
+
+                    var evtSource = new EventSource("/twit/<%=deleteData.type%>/delete/process");
+                    evtSource.onmessage = function (e) {
+                        try {
+                            if (JSON.parse(e.data).done) {
+                                evtSource.close();
+                                modalShow();
+                                let ing = document.getElementById('ing');
+                                ing.innerText = "청소 완료!";
+                                let back = document.getElementById('back-main');
+                                back.style.display = 'inline-block';
+
+                            }
+
+                            else {
+                    
+                                handler(JSON.parse(e.data));
+                                if (JSON.parse(e.data).data.index == 0) {
+                                    $.ajax({
+                                        url: '/twit/<%=deleteData.type%>/delete/process',
+                                        async: true,
+                                        dataType: 'json',
+                                        type: 'POST'
+                                    });
+                                }
+                            }
+                        } catch (err) {
+                            console.error(err);
+                        }
+                    }
+
+
+                }
+                else {
+                    if (JSON.parse(eData.data).data.cnt > 0) {
+                        $.ajax({
+                            url: '/twit/<%=deleteData.type%>/delete/getdatalist',
+                            async: true,
+                            dataType: 'json',
+                            type: 'POST'
+                        });
+                    }
+
+                    if ('<%=deleteData.type%>' == 'status')
+                        handlerGetData(JSON.parse(eData.data), "<%=user.profile._json.statuses_count%>");
+                    else
+                        handlerGetData(JSON.parse(eData.data), "<%=user.profile._json.favourites_count%>");
+                }
+
+
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+    }, 1000)
+
+</script>
+
+
+
+<%-include ('../layout/footer.ejs') %>
+
+<%if(deleteData.mode){%>
+    <script>set_dark_progress()</script>
+<%}%>

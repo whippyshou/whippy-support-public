@@ -1,0 +1,159 @@
+@font-face {
+  font-family: 'ChosunilboNM';
+  font-weight: normal;
+  font-style: normal;
+  src: url(../Fonts/ChosunilboNM.ttf);
+}
+
+@font-face {
+  font-family: 'KoPubWorldDotum';
+  font-weight: bold;
+  font-style: normal;
+  src: url(../Fonts/KoPubWorldDotumBold.ttf);
+}
+
+@font-face {
+  font-family: 'KoPubWorldDotum';
+  font-weight: 300;
+  font-style: normal;
+  src: url(../Fonts/KoPubWorldDotumLight.ttf);
+}
+
+@font-face {
+  font-family: 'KoPubWorldDotum';
+  font-weight: 500;
+  font-style: normal;
+  src: url(../Fonts/KoPubWorldDotumMedium.ttf);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+image {
+  width: 100%;
+}
+
+.rollTable {
+  font-weight: 500;
+}
+
+.rollResult {
+  font-weight: bold;
+}
+
+.general,.info {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: row;
+  margin-block-start: 0.5em;
+  margin-block-end: 0.5em;
+}
+
+.data {
+  font-family: 'KoPubWorldDotum';
+  font-weight: 300;
+}
+
+.title {
+  font-weight: bold;
+  margin-top: 20%;
+  text-align: center;
+}
+
+.copy {
+  text-align: left;
+}
+
+.data.copy,.by.copy {
+  font-size: 0.9em;
+}
+
+.by {
+  font-family: 'KoPubWorldDotum';
+  font-weight: bold;
+  margin-right: 0.5em;
+}
+
+.by.copy {
+  min-width: 5em;
+  width: 5em;
+}
+
+em,strong,section,b,i,p,span {
+  display: contents;
+}
+
+.desc,.emote {
+  text-align: center;
+  margin-block-start: 0.5em;
+  margin-block-end: 0.5em;
+}
+
+.emote {
+  font-family: 'KoPubWorldDotum';
+  font-weight: bold;
+}
+
+.desc {
+  font-family: 'KoPubWorldDotum';
+  font-weight: 300;
+}
+
+section {
+  font-family: 'KoPubWorldDotum';
+  font-weight: 500;
+}
+
+body {
+  text-align: justify;
+  line-height: 1.6em;
+  font-family: 'ChosunilboNM';
+}
+
+.chosun{
+  font-family: 'ChosunilboNM';
+}
+
+.kopub{
+
+  font-family: 'KoPubWorldDotum';
+  font-family: 'KoPubWorldDotum';
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
+  text-indent: 0;
+  text-align: center;
+  display: box;
+  box-orient: horizontal;
+  box-pack: center;
+  box-align: center;
+  display: -webkit-box;
+  -webkit-box-orient: horizontal;
+  -webkit-box-pack: center;
+  -webkit-box-align: center;
+  display: -moz-box;
+  -moz-box-orient: horizontal;
+  -moz-box-pack: center;
+  -moz-box-align: center;
+}
+
+
+img.cover, img.dobira {
+  width: 100%;
+  height: auto;
+}
+
+img.dobira{
+  filter:grayscale(1);
+}
+
+hr{
+  border: 0;
+  height:1px;
+  margin:0;
+  background-color:  black;
+}

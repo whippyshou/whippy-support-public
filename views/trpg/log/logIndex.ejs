@@ -1,0 +1,29 @@
+<%title='휘핑 로그 백업 도우미'%>
+    <%view='log'%>
+    <%headerTitle='headerIndex'%>
+<%-include ('../layout/header.ejs') %>
+
+<div class="index box">
+    <div class="menu-list box lock">
+            <div class="menu-element">
+                <div class="menu-title"><i class="fa-solid fa-file-code"></i> 로그 편집</div>
+                <div class="menu-description">―ROLL20 플레이로그를 가공합니다.</div>
+            </div>
+            <div class="menu-link btn">
+                <i class="fa-solid fa-angle-right"></i>
+            </div>
+        </div>
+        <a href="/log/epub">
+        <div class="menu-list box">
+            <div class="menu-element">
+                <div class="menu-title"><i class="fa-solid fa-book"></i> EPUB 제작</div>
+                <div class="menu-description">―ROLL20 로그를 EPUB 양식으로 백업합니다.</div>
+            </div>
+            <div class="menu-link btn">
+                <i class="fa-solid fa-angle-right"></i>
+            </div>
+        </div>
+    </a>
+</div>
+
+<%-include ('../layout/footer.ejs') %>
